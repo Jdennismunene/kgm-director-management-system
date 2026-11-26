@@ -199,7 +199,7 @@ function TraineeTable({ trainees }: TraineeTableProps) {
                 <th className="px-5 py-3 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
                   Registration No.
                 </th>
-
+          
                 <th className="px-5 py-3 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
                   Trainee
                 </th>

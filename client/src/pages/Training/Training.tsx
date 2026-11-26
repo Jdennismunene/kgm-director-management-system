@@ -3,7 +3,6 @@ import { useState } from "react";
 
 import RegisterTrainee from "../../components/Training/RegisterTrainee";
 import TrainingSummary from "../../components/Training/TrainingSummary";
-import TrainingPrograms from "../../components/Training/TrainingPrograms";
 import TrainingManuals from "../../components/Training/TrainingManuals";
 import TrainingCohorts from "../../components/Training/TrainingCohorts";
 import TraineeTable from "../../components/Training/TraineeTable";
@@ -169,30 +168,65 @@ function Training() {
     (cohort) => cohort.status === "Active",
   ).length;
 
-// ===================================================
-// TRAINING MANUALS
-// ===================================================
+  // ===================================================
+  // TRAINING MANUALS
+  // ===================================================
 
-const [manuals] = useState<TrainingManual[]>([
-  {
-    id: "MANUAL-001",
-    title: "Level 1 Training Manual",
-    level: "Level 1",
-    modules: 8,
-    edition: "2026 Edition",
-    description:
-      "A practical foundation guide covering Christian education, children's ministry, Bible teaching, lesson planning and discipleship.",
-  },
-  {
-    id: "MANUAL-002",
-    title: "Level 2 Training Manual",
-    level: "Level 2",
-    modules: 10,
-    edition: "2026 Edition",
-    description:
-      "An advanced training guide covering leadership, discipleship, mentorship, ministry planning, child protection and practical ministry.",
-  },
-]);
+  const [manuals, setManuals] = useState<TrainingManual[]>([
+    {
+      id: "MANUAL-001",
+      title: "Level 1 Training Manual",
+      level: "Level 1",
+      modules: 8,
+      edition: "2026 Edition",
+      description:
+        "A practical foundation guide covering Christian education, children's ministry, Bible teaching, lesson planning and discipleship.",
+    },
+    {
+      id: "MANUAL-002",
+      title: "Level 2 Training Manual",
+      level: "Level 2",
+      modules: 10,
+      edition: "2026 Edition",
+      description:
+        "An advanced training guide covering leadership, discipleship, mentorship, ministry planning, child protection and practical ministry.",
+    },
+  ]);
+
+  // ===================================================
+  // ADD TRAINING MANUAL
+  // ===================================================
+
+  const handleAddManual = (manual: Omit<TrainingManual, "id">) => {
+    const newManual: TrainingManual = {
+      ...manual,
+      id: `MANUAL-${Date.now()}`,
+    };
+
+    setManuals((currentManuals) => [...currentManuals, newManual]);
+  };
+
+  // ===================================================
+  // EDIT TRAINING MANUAL
+  // ===================================================
+
+  const handleEditManual = (updatedManual: TrainingManual) => {
+    setManuals((currentManuals) =>
+      currentManuals.map((manual) =>
+        manual.id === updatedManual.id ? updatedManual : manual,
+      ),
+    );
+  };
+
+  // ===================================================
+  // DELETE TRAINING MANUAL
+  // ===================================================
+
+  const handleDeleteManual = (manualId: string) => {
+    setManuals((currentManuals) =>
+      currentManuals.filter((manual) => manual.id !== manualId),
+    );
+  };
 
   // ===================================================
   // ADD TRAINEE
@@ -243,16 +277,15 @@ const [manuals] = useState<TrainingManual[]>([
       <TrainingSummary trainees={trainees} activeCohorts={activeCohorts} />
 
       {/* =================================================
-          TRAINING PROGRAMS
-      ================================================= */}
-
-      <TrainingPrograms trainees={trainees} />
-
-      {/* =================================================
           TRAINING MANUALS
       ================================================= */}
 
-      <TrainingManuals manuals={manuals} />
+      <TrainingManuals
+        manuals={manuals}
+        onAdd={handleAddManual}
+        onEdit={handleEditManual}
+        onDelete={handleDeleteManual}
+      />
 
       {/* =================================================
           TRAINING COHORTS

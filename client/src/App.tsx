@@ -39,6 +39,12 @@ import AllClasses from "./pages/Class/AllClass";
 import AddClass from "./pages/Class/AddClass";
 import ClassMembers from "./pages/Class/ClassMembers";
 import Training from "./pages/Training/Training";
+import Certificates from "./pages/Training/Certificates";
+import Contribution from "./pages/Contribution/Contribution";
+import Welfare from "./pages/Contribution/Welfare";
+import Records from "./pages/Contribution/Records";
+import { WelfareProvider } from "./context/WelfareContext";
+import Phones from "./pages/Communication/Phones";
 
 const App = () => {
   // =========================================
@@ -73,32 +79,33 @@ const App = () => {
     <AttendanceProvider>
       <TeachersProvider>
         <GradesProvider>
-          <BrowserRouter>
-            {/* =====================================
+          <WelfareProvider>
+            <BrowserRouter>
+              {/* =====================================
           MAIN APPLICATION
       ====================================== */}
 
-            <div
-              className="
+              <div
+                className="
           min-h-screen
           bg-gray-50
           dark:bg-slate-950
           transition-colors
           duration-300
         "
-            >
-              {/* =====================================
+              >
+                {/* =====================================
             SIDEBAR
         ====================================== */}
 
-              <Sidebar collapsed={collapsed} setCollapsed={setCollapsed} />
+                <Sidebar collapsed={collapsed} setCollapsed={setCollapsed} />
 
-              {/* =====================================
+                {/* =====================================
             MAIN CONTENT
         ====================================== */}
 
-              <main
-                className={`
+                <main
+                  className={`
     min-h-screen
     transition-all
     duration-300
@@ -107,13 +114,13 @@ const App = () => {
     dark:bg-slate-950
     ${collapsed ? "lg:ml-20" : "lg:ml-64"}
   `}
-              >
-                {/* =====================================
+                >
+                  {/* =====================================
               TOP HEADER
           ====================================== */}
 
-                <header
-                  className={`
+                  <header
+                    className={`
     fixed
     top-0
     right-0
@@ -134,14 +141,14 @@ const App = () => {
     left-0
     ${collapsed ? "lg:left-20" : "lg:left-64"}
   `}
-                >
-                  {/* =================================
+                  >
+                    {/* =================================
                 LEFT SIDE
             ================================== */}
 
-                  <div className="pl-12 md:flex gap-1 lg:gap-2">
-                    <h2
-                      className="
+                    <div className="pl-12 md:flex gap-1 lg:gap-2">
+                      <h2
+                        className="
                   text-base
                   sm:text-lg
                   lg:text-2xl
@@ -150,28 +157,28 @@ const App = () => {
                   dark:text-white
                   font-serif
                 "
-                    >
-                      Sunday School
-                    </h2>
-                    <h3 className=" text-sm sm:text-lg lg:text-2xl font-serif font-semibold text-gray-800 dark:text-white">
-                      Management System
-                    </h3>
-                  </div>
+                      >
+                        Sunday School
+                      </h2>
+                      <h3 className=" text-sm sm:text-lg lg:text-2xl font-serif font-semibold text-gray-800 dark:text-white">
+                        Management System
+                      </h3>
+                    </div>
 
-                  {/* =================================
+                    {/* =================================
                 RIGHT SIDE
             ================================== */}
 
-                  <div className="flex items-center gap-2 sm:gap-3">
-                    {/* =================================
+                    <div className="flex items-center gap-2 sm:gap-3">
+                      {/* =================================
                   NOTIFICATION BUTTON
               ================================== */}
 
-                    <button
-                      type="button"
-                      aria-label="Notifications"
-                      title="Notifications"
-                      className="
+                      <button
+                        type="button"
+                        aria-label="Notifications"
+                        title="Notifications"
+                        className="
                   relative
                   w-9
                   h-9
@@ -188,12 +195,12 @@ const App = () => {
                   transition
                   duration-200
                 "
-                    >
-                      <Bell size={20} />
+                      >
+                        <Bell size={20} />
 
-                      {/* Notification count */}
-                      <span
-                        className="
+                        {/* Notification count */}
+                        <span
+                          className="
                     absolute
                     -top-0.5
                     -right-0.5
@@ -208,29 +215,29 @@ const App = () => {
                     items-center
                     justify-center
                   "
-                      >
-                        5
-                      </span>
-                    </button>
+                        >
+                          5
+                        </span>
+                      </button>
 
-                    {/* =================================
+                      {/* =================================
                   DARK MODE BUTTON
               ================================== */}
 
-                    <button
-                      type="button"
-                      aria-label={
-                        darkMode
-                          ? "Switch to light mode"
-                          : "Switch to dark mode"
-                      }
-                      title={
-                        darkMode
-                          ? "Switch to light mode"
-                          : "Switch to dark mode"
-                      }
-                      onClick={() => setDarkMode((previous) => !previous)}
-                      className="
+                      <button
+                        type="button"
+                        aria-label={
+                          darkMode
+                            ? "Switch to light mode"
+                            : "Switch to dark mode"
+                        }
+                        title={
+                          darkMode
+                            ? "Switch to light mode"
+                            : "Switch to dark mode"
+                        }
+                        onClick={() => setDarkMode((previous) => !previous)}
+                        className="
                   w-9
                   h-9
                   rounded-lg
@@ -247,43 +254,43 @@ const App = () => {
                   duration-200
                   cursor-pointer
                 "
-                    >
-                      {darkMode ? <Sun size={20} /> : <Moon size={20} />}
-                    </button>
+                      >
+                        {darkMode ? <Sun size={20} /> : <Moon size={20} />}
+                      </button>
 
-                    {/* =================================
+                      {/* =================================
                   USER INFORMATION
               ================================== */}
 
-                    <div className="hidden sm:block text-right ml-1">
-                      <p
-                        className="
+                      <div className="hidden sm:block text-right ml-1">
+                        <p
+                          className="
                     text-sm
                     font-semibold
                     text-gray-800
                     dark:text-white
                   "
-                      >
-                        John Director
-                      </p>
+                        >
+                          John Director
+                        </p>
 
-                      <p
-                        className="
+                        <p
+                          className="
                     text-xs
                     text-gray-500
                     dark:text-gray-400
                   "
-                      >
-                        SJD (Director)
-                      </p>
-                    </div>
+                        >
+                          SJD (Director)
+                        </p>
+                      </div>
 
-                    {/* =================================
+                      {/* =================================
                   USER AVATAR
               ================================== */}
 
-                    <div
-                      className="
+                      <div
+                        className="
                   w-10
                   h-10
                   rounded-full
@@ -298,217 +305,221 @@ const App = () => {
                   transition-colors
                   duration-300
                 "
-                    >
-                      JD
+                      >
+                        JD
+                      </div>
                     </div>
-                  </div>
-                </header>
+                  </header>
 
-                {/* =====================================
+                  {/* =====================================
               ROUTES
           ====================================== */}
-                <div className="pt-16">
-                  <Routes>
-                    {/* =================================
+                  <div className="pt-16">
+                    <Routes>
+                      {/* =================================
                 DEFAULT ROUTE
             ================================== */}
-                    <Route
-                      path="/"
-                      element={<Navigate to="/dashboard" replace />}
-                    />
-                    {/* =================================
+                      <Route
+                        path="/"
+                        element={<Navigate to="/dashboard" replace />}
+                      />
+                      {/* =================================
                 DASHBOARD
             ================================== */}
-                    <Route path="/dashboard" element={<Dashboard />} />
-                    {/* =================================
+                      <Route path="/dashboard" element={<Dashboard />} />
+                      {/* =================================
                 MANAGEMENT
             ================================== */}
-                    // Children.
-                    <Route path="/children" element={<AllChildren />} />
-                    <Route path="/children/add" element={<AddChild />} />
-                    <Route path="/children/:id" element={<ChildRecords />} />
-                    // Teachers
-                    <Route path="/teachers" element={<AllTeachers />} />
-                    <Route path="/teachers/add" element={<AddTeacher />} />
-                    <Route path="/teachers/:id" element={<TeacherRecords />} />
-                    // Class
-                    <Route path="/class" element={<AllClasses />} />
-                    <Route path="/class/add" element={<AddClass />} />
-                    <Route path="/class/:id" element={<ClassMembers />} />
-                    // Attendance.
-                    <Route path="/attendance" element={<AttendancePage />} />
-
-                    // Parents
-                    <Route path="/parents" element={<AllParents />} />
-                    <Route path="/parents/records" element={<ParentRecords />} />
-                    <Route path="/parents/records/:id" element={<ParentRecords />}/>
-                    {/* =================================
+                      // Children.
+                      <Route path="/children" element={<AllChildren />} />
+                      <Route path="/children/add" element={<AddChild />} />
+                      <Route path="/children/:id" element={<ChildRecords />} />
+                      // Teachers
+                      <Route path="/teachers" element={<AllTeachers />} />
+                      <Route path="/teachers/add" element={<AddTeacher />} />
+                      <Route
+                        path="/teachers/:id"
+                        element={<TeacherRecords />}
+                      />
+                      // Class
+                      <Route path="/class" element={<AllClasses />} />
+                      <Route path="/class/add" element={<AddClass />} />
+                      <Route path="/class/:id" element={<ClassMembers />} />
+                      // Attendance.
+                      <Route path="/attendance" element={<AttendancePage />} />
+                      // Parents
+                      <Route path="/parents" element={<AllParents />} />
+                      <Route
+                        path="/parents/records"
+                        element={<ParentRecords />}
+                      />
+                      <Route
+                        path="/parents/records/:id"
+                        element={<ParentRecords />}
+                      />
+                      {/* =================================
                 MINISTRY
             ================================== */}
-                     
-                     // Teaching manuals
-                    <Route path="/ministry/manuals" element={<TeachingManuals />}/>
-                    <Route path="/ministry/manuals/:id" element={<ManualRecords />}/>
-
-                    // Bible lessons
-                    <Route path="/ministry/lessons/bible" element={<BibleLessons />}/>
-                    <Route path="/ministry/lessons/bible/:id" element={<BibleLessonRecords />}/>
-
-                    // library resources
-                    <Route path="/resources/library" element={<Library />}/>
-                    <Route path="/resources/library-records/:id" element={<LibraryRecords />} />
-
-                    // documents
-                    <Route path="/resources/documents" element={<Documents />} />
-
-                    // photos
-                    <Route path="/resources/photos" element={<Photos />} />
-
-                    // archives
-                    <Route path="/resources/archives" element={<Archives />} />
-
-                    // programs
-                    <Route path="/programs" element={<Programs />} />
-
-                    // vbs
-                    <Route path="/programs/vbs" element={<VocationalBibleStudies />} />
-
-                    // teachers seminars.
-                    <Route path="/programs/seminars" element={<TeachersSeminars />} />
-
-                    // events & calendar
-                    <Route path="/events/calendar" element={<Calendar />}/>
-                    <Route path="/events/upcoming" element={<UpcomingEvents />} />
-                    <Route path="/events/past" element={<PastEvents />} />
-
-                    // BAPTISM & Records
-                    <Route path="/baptism" element={<BaptismRecords />} />
-                    <Route path="/baptism/documents" element={<Documentation />} />
-
-                    {/* =================================
+                      // Teaching manuals
+                      <Route
+                        path="/ministry/manuals"
+                        element={<TeachingManuals />}
+                      />
+                      <Route
+                        path="/ministry/manuals/:id"
+                        element={<ManualRecords />}
+                      />
+                      // Bible lessons
+                      <Route
+                        path="/ministry/lessons/bible"
+                        element={<BibleLessons />}
+                      />
+                      <Route
+                        path="/ministry/lessons/bible/:id"
+                        element={<BibleLessonRecords />}
+                      />
+                      // library resources
+                      <Route path="/resources/library" element={<Library />} />
+                      <Route
+                        path="/resources/library-records/:id"
+                        element={<LibraryRecords />}
+                      />
+                      // documents
+                      <Route
+                        path="/resources/documents"
+                        element={<Documents />}
+                      />
+                      // photos
+                      <Route path="/resources/photos" element={<Photos />} />
+                      // archives
+                      <Route
+                        path="/resources/archives"
+                        element={<Archives />}
+                      />
+                      // programs
+                      <Route path="/programs" element={<Programs />} />
+                      // vbs
+                      <Route
+                        path="/programs/vbs"
+                        element={<VocationalBibleStudies />}
+                      />
+                      // teachers seminars.
+                      <Route
+                        path="/programs/seminars"
+                        element={<TeachersSeminars />}
+                      />
+                      // events & calendar
+                      <Route path="/events/calendar" element={<Calendar />} />
+                      <Route
+                        path="/events/upcoming"
+                        element={<UpcomingEvents />}
+                      />
+                      <Route path="/events/past" element={<PastEvents />} />
+                      // BAPTISM & Records
+                      <Route path="/baptism" element={<BaptismRecords />} />
+                      <Route
+                        path="/baptism/documents"
+                        element={<Documentation />}
+                      />
+                      {/* =================================
                 DEVELOPMENT
             ================================== */}
-                    <Route
-                      path="/training"
-                      element={<Training />}/>
-                    <Route
-                      path="/training/certificates"
-                      element={
-                        <div className="p-6 text-gray-800 dark:text-white">
-                          Certificates
-                        </div>
-                      }
-                    />
-                    <Route
-                      path="/contributions"
-                      element={
-                        <div className="p-6 text-gray-800 dark:text-white">
-                          Contributions
-                        </div>
-                      }
-                    />
-                    <Route
-                      path="/contributions/welfare"
-                      element={
-                        <div className="p-6 text-gray-800 dark:text-white">
-                          Welfare
-                        </div>
-                      }
-                    />
-                    <Route
-                      path="/contributions/records"
-                      element={
-                        <div className="p-6 text-gray-800 dark:text-white">
-                          Contribution Records
-                        </div>
-                      }
-                    />
-                    {/* =================================
+                      <Route path="/training" element={<Training />} />
+                      <Route
+                        path="/training/certificates"
+                        element={<Certificates />}
+                      />
+                      <Route path="/contributions" element={<Contribution />} />
+                      <Route
+                        path="/contributions/welfare"
+                        element={<Welfare />}
+                      />
+                      <Route
+                        path="/contributions/records"
+                        element={<Records />}
+                      />
+                      {/* =================================
                 COMMUNICATION
             ================================== */}
-                    <Route
-                      path="/communication"
-                      element={
-                        <div className="p-6 text-gray-800 dark:text-white">
-                          Communication
-                        </div>
-                      }
-                    />
-                    <Route
-                      path="/communication/phones"
-                      element={
-                        <div className="p-6 text-gray-800 dark:text-white">
-                          Phones
-                        </div>
-                      }
-                    />
-                    <Route
-                      path="/announcements"
-                      element={
-                        <div className="p-6 text-gray-800 dark:text-white">
-                          Announcements
-                        </div>
-                      }
-                    />
-                    <Route
-                      path="/announcements/email"
-                      element={
-                        <div className="p-6 text-gray-800 dark:text-white">
-                          Email Announcements
-                        </div>
-                      }
-                    />
-                    <Route
-                      path="/announcements/whatsapp"
-                      element={
-                        <div className="p-6 text-gray-800 dark:text-white">
-                          WhatsApp Announcements
-                        </div>
-                      }
-                    />
-                    {/* =================================
+                      <Route
+                        path="/communication"
+                        element={
+                          <div className="p-6 text-gray-800 dark:text-white">
+                            Communication
+                          </div>
+                        }
+                      />
+                      <Route
+                        path="/communication/phones"
+                        element={<Phones />}/>
+                      <Route
+                        path="/announcements"
+                        element={
+                          <div className="p-6 text-gray-800 dark:text-white">
+                            Announcements
+                          </div>
+                        }
+                      />
+                      <Route
+                        path="/announcements/email"
+                        element={
+                          <div className="p-6 text-gray-800 dark:text-white">
+                            Email Announcements
+                          </div>
+                        }
+                      />
+                      <Route
+                        path="/announcements/whatsapp"
+                        element={
+                          <div className="p-6 text-gray-800 dark:text-white">
+                            WhatsApp Announcements
+                          </div>
+                        }
+                      />
+                      {/* =================================
                 REPORTS
             ================================== */}
-                    <Route
-                      path="/reports"
-                      element={
-                        <div className="p-6 text-gray-800 dark:text-white">
-                          Reports & Analytics
-                        </div>
-                      }
-                    />
-                    <Route
-                      path="/reports/analytics"
-                      element={
-                        <div className="p-6 text-gray-800 dark:text-white">
-                          Analytics
-                        </div>
-                      }
-                    />
-                    {/* =================================
+                      <Route
+                        path="/reports"
+                        element={
+                          <div className="p-6 text-gray-800 dark:text-white">
+                            Reports & Analytics
+                          </div>
+                        }
+                      />
+                      <Route
+                        path="/reports/analytics"
+                        element={
+                          <div className="p-6 text-gray-800 dark:text-white">
+                            Analytics
+                          </div>
+                        }
+                      />
+                      {/* =================================
                 SYSTEM
             ================================== */}
-                    <Route
-                      path="/settings"
-                      element={
-                        <div className="p-6 text-gray-800 dark:text-white">
-                          General Settings
-                        </div>
-                      }
-                    />
-                    <Route
-                      path="/settings/users"
-                      element={
-                        <div className="p-6 text-gray-800 dark:text-white">
-                          User Management
-                        </div>
-                      }
-                    />
-                  </Routes>
-                </div>
-              </main>
-            </div>
-          </BrowserRouter>
+                      <Route
+                        path="/settings"
+                        element={
+                          <div className="p-6 text-gray-800 dark:text-white">
+                            General Settings
+                          </div>
+                        }
+                      />
+                      <Route
+                        path="/settings/users"
+                        element={
+                          <div className="p-6 text-gray-800 dark:text-white">
+                            User Management
+                          </div>
+                        }
+                      />
+                    </Routes>
+                  </div>
+                </main>
+              </div>
+            </BrowserRouter>
+          </WelfareProvider>
         </GradesProvider>
       </TeachersProvider>
     </AttendanceProvider>
