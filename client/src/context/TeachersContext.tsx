@@ -1,4 +1,11 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 
 import {
   getTeachers,
@@ -16,14 +23,12 @@ import {
 
 interface TeachersContextType {
   teachers: Teacher[];
-
   loading: boolean;
   error: string | null;
 
   addTeacher: (data: CreateTeacherData) => Promise<Teacher>;
   updateTeacher: (id: string, data: UpdateTeacherData) => Promise<Teacher>;
   deleteTeacher: (id: string) => Promise<void>;
-
   refreshTeachers: () => Promise<void>;
 }
 
@@ -39,22 +44,16 @@ const TeachersContext = createContext<TeachersContextType | undefined>(
 // PROVIDER
 // =====================================================
 
-export const TeachersProvider = ({
-  children,
-}: {
-  children: React.ReactNode;
-}) => {
+export const TeachersProvider = ({ children }: { children: ReactNode }) => {
   const [teachers, setTeachers] = useState<Teacher[]>([]);
-
   const [loading, setLoading] = useState(true);
-
   const [error, setError] = useState<string | null>(null);
 
   // =====================================================
   // GET ALL TEACHERS
   // =====================================================
 
-  const refreshTeachers = async () => {
+  const refreshTeachers = useCallback(async () => {
     try {
       setLoading(true);
       setError(null);
@@ -65,21 +64,21 @@ export const TeachersProvider = ({
     } catch (error) {
       console.error("Error loading teachers:", error);
 
-      setError("Failed to load teachers.");
+      setError("Failed to load teachers. Please try again.");
 
-      setTeachers([]);
+      // Preserve previously loaded teachers if a request fails.
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   // =====================================================
   // LOAD TEACHERS WHEN PROVIDER MOUNTS
   // =====================================================
 
   useEffect(() => {
-    refreshTeachers();
-  }, []);
+    void refreshTeachers();
+  }, [refreshTeachers]);
 
   // =====================================================
   // ADD TEACHER
@@ -94,10 +93,14 @@ export const TeachersProvider = ({
       setTeachers((prev) => [...prev, newTeacher]);
 
       return newTeacher;
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error creating teacher:", error);
+      console.error("HTTP Status:", error.response?.status);
+      console.error("Backend Response:", error.response?.data);
+      console.error("Request URL:", error.config?.url);
+      console.error("Request Payload:", error.config?.data);
 
-      setError("Failed to create teacher.");
+      setError(error.response?.data?.message || "Failed to create teacher.");
 
       throw error;
     }

@@ -93,3 +93,12 @@ export const HistoryType = {
 } as const
 
 export type HistoryType = (typeof HistoryType)[keyof typeof HistoryType]
+
+
+export const ScheduleStatus = {
+  SCHEDULED: 'SCHEDULED',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type ScheduleStatus = (typeof ScheduleStatus)[keyof typeof ScheduleStatus]

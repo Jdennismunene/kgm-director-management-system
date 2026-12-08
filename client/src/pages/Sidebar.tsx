@@ -1,7 +1,35 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
-import {Home,Users,UserRound,BookOpen,CalendarCheck,Heart,BookMarked,FolderOpen,CalendarDays,Droplets,GraduationCap,HandCoins,MessageCircle,Megaphone,BarChart3,Settings,ChevronRight,ChevronDown,ChevronLeft,Menu,X,FileText,Camera,Phone,Mail,MessageSquare, LibraryBig,} from "lucide-react";
-import logo from '../assets/logo-kgm.png'
+import {
+  Home,
+  Users,
+  UserRound,
+  BookOpen,
+  CalendarCheck,
+  Heart,
+  BookMarked,
+  FolderOpen,
+  CalendarDays,
+  Droplets,
+  GraduationCap,
+  HandCoins,
+  MessageCircle,
+  Megaphone,
+  BarChart3,
+  Settings,
+  ChevronRight,
+  ChevronDown,
+  ChevronLeft,
+  Menu,
+  X,
+  FileText,
+  Camera,
+  Phone,
+  Mail,
+  MessageSquare,
+  LibraryBig,
+} from "lucide-react";
+import logo from "../assets/logo-kgm.png";
 
 interface SidebarProps {
   collapsed: boolean;
@@ -114,10 +142,7 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
 
           ${collapsed ? "w-20" : "w-64"}
 
-          ${mobileOpen
-            ? "translate-x-0"
-            : "-translate-x-full lg:translate-x-0"
-          }
+          ${mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
 
           bg-[#344C4B]
           dark:bg-slate-950
@@ -139,38 +164,29 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
             HEADER / LOGO
         ====================================== */}
 
-        <div
-          className=" h-20 flex items-center px-4 border-b border-white/10 dark:border-slate-800 relative">
+        <div className=" h-20 flex items-center px-4 border-b border-white/10 dark:border-slate-800 relative">
           {/* =================================
               EXPANDED LOGO
           ================================== */}
 
           {!collapsed && (
             <div className="flex items-center gap-3 flex-1">
-
               {/* Logo box */}
-              <div
-                className=" w-8 h-8 rounded-full bg-white dark:bg-slate-800 flex items-center justify-center transition-colors duration-300 ">
+              <div className=" w-8 h-8 rounded-full bg-white dark:bg-slate-800 flex items-center justify-center transition-colors duration-300 ">
                 <img src={logo} alt="logo" />
               </div>
 
               {/* Logo text */}
               <div>
-                <h1
-                  className=" font-bold text-xl text-white">
-                  KGM
-                </h1>
-                <p
-                  className=" text-[14px] text-white/70 dark:text-slate-400">
+                <h1 className=" font-bold text-xl text-white">KGM</h1>
+                <p className=" text-[14px] text-white/70 dark:text-slate-400">
                   Sunday School
                 </p>
 
-                <p
-                  className=" text-[11px] text-white/50 dark:text-slate-500 ">
+                <p className=" text-[11px] text-white/50 dark:text-slate-500 ">
                   Management System
                 </p>
               </div>
-
             </div>
           )}
 
@@ -191,16 +207,8 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
           <button
             type="button"
             onClick={() => setCollapsed(!collapsed)}
-            aria-label={
-              collapsed
-                ? "Expand sidebar"
-                : "Collapse sidebar"
-            }
-            title={
-              collapsed
-                ? "Expand sidebar"
-                : "Collapse sidebar"
-            }
+            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
             className="
               hidden
               lg:flex
@@ -238,11 +246,7 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
               cursor-pointer
             "
           >
-            {collapsed ? (
-              <ChevronRight size={15} />
-            ) : (
-              <ChevronLeft size={15} />
-            )}
+            {collapsed ? <ChevronRight size={15} /> : <ChevronLeft size={15} />}
           </button>
 
           {/* =================================
@@ -274,7 +278,6 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
           >
             <X size={20} />
           </button>
-
         </div>
 
         {/* =====================================
@@ -293,7 +296,6 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
             scrollbar-thin
           "
         >
-
           {/* =====================================
               DASHBOARD
           ====================================== */}
@@ -342,20 +344,15 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
             <Home size={19} />
 
             {!collapsed && (
-              <span className="text-sm font-medium">
-                Dashboard
-              </span>
+              <span className="text-sm font-medium">Dashboard</span>
             )}
           </NavLink>
-
 
           {/* =====================================
               MANAGEMENT
           ====================================== */}
 
-          {!collapsed && (
-            <SectionTitle title="MANAGEMENT" />
-          )}
+          {!collapsed && <SectionTitle title="MANAGEMENT" />}
 
           {/* Children */}
 
@@ -369,7 +366,6 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
 
           {!collapsed && isMenuOpen("children") && (
             <SubMenu>
-
               <SubLink
                 to="/children"
                 icon={<Users size={15} />}
@@ -387,10 +383,8 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
                 icon={<FileText size={15} />}
                 text="Child Records"
               />
-
             </SubMenu>
           )}
-
 
           {/* Teachers */}
 
@@ -404,7 +398,6 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
 
           {!collapsed && isMenuOpen("teachers") && (
             <SubMenu>
-
               <SubLink
                 to="/teachers"
                 icon={<Users size={15} />}
@@ -423,9 +416,13 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
                 text="Teacher Records"
               />
 
+              <SubLink
+                to="/teaching-schedules"
+                icon={<CalendarDays size={15} />}
+                text="Teaching Schedules"
+              />
             </SubMenu>
           )}
-
 
           {/* Classes */}
 
@@ -439,7 +436,6 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
 
           {!collapsed && isMenuOpen("Grade") && (
             <SubMenu>
-
               <SubLink
                 to="/class"
                 icon={<BookOpen size={15} />}
@@ -457,10 +453,8 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
                 icon={<Users size={15} />}
                 text="Class Members"
               />
-
             </SubMenu>
           )}
-
 
           {/* Attendance */}
 
@@ -474,17 +468,13 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
 
           {!collapsed && isMenuOpen("attendance") && (
             <SubMenu>
-
               <SubLink
                 to="/attendance"
                 icon={<CalendarCheck size={15} />}
                 text="Attendance Page"
               />
-
-
             </SubMenu>
           )}
-
 
           {/* Parents */}
 
@@ -498,7 +488,6 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
 
           {!collapsed && isMenuOpen("parents") && (
             <SubMenu>
-
               <SubLink
                 to="/parents"
                 icon={<Users size={15} />}
@@ -510,19 +499,14 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
                 icon={<FileText size={15} />}
                 text="Parent Records"
               />
-
             </SubMenu>
           )}
-
 
           {/* =====================================
               MINISTRY
           ====================================== */}
 
-          {!collapsed && (
-            <SectionTitle title="MINISTRY" />
-          )}
-
+          {!collapsed && <SectionTitle title="MINISTRY" />}
 
           {/* Lessons */}
 
@@ -536,7 +520,6 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
 
           {!collapsed && isMenuOpen("lessons") && (
             <SubMenu>
-
               <SubLink
                 to="/ministry/manuals"
                 icon={<BookOpen size={15} />}
@@ -560,10 +543,8 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
                 icon={<FileText size={15} />}
                 text="Bible Lessons Records"
               />
-
             </SubMenu>
           )}
-
 
           {/* Resources */}
 
@@ -577,7 +558,6 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
 
           {!collapsed && isMenuOpen("resources") && (
             <SubMenu>
-
               <SubLink
                 to="/resources/library"
                 icon={<FolderOpen size={15} />}
@@ -607,10 +587,8 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
                 icon={<FolderOpen size={15} />}
                 text="Archives"
               />
-
             </SubMenu>
           )}
-
 
           {/* Programs */}
 
@@ -624,7 +602,6 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
 
           {!collapsed && isMenuOpen("programs") && (
             <SubMenu>
-
               <SubLink
                 to="/programs"
                 icon={<GraduationCap size={15} />}
@@ -642,10 +619,8 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
                 icon={<GraduationCap size={15} />}
                 text="Teachers Seminars"
               />
-
             </SubMenu>
           )}
-
 
           {/* Events */}
 
@@ -659,7 +634,6 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
 
           {!collapsed && isMenuOpen("events") && (
             <SubMenu>
-
               <SubLink
                 to="/events/calendar"
                 icon={<CalendarDays size={15} />}
@@ -677,10 +651,8 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
                 icon={<CalendarDays size={15} />}
                 text="Past Events"
               />
-
             </SubMenu>
           )}
-
 
           {/* Baptism */}
 
@@ -694,7 +666,6 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
 
           {!collapsed && isMenuOpen("baptism") && (
             <SubMenu>
-
               <SubLink
                 to="/baptism"
                 icon={<Droplets size={15} />}
@@ -706,19 +677,14 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
                 icon={<FileText size={15} />}
                 text="Documentation"
               />
-
             </SubMenu>
           )}
-
 
           {/* =====================================
               DEVELOPMENT
           ====================================== */}
 
-          {!collapsed && (
-            <SectionTitle title="DEVELOPMENT" />
-          )}
-
+          {!collapsed && <SectionTitle title="DEVELOPMENT" />}
 
           {/* Training */}
 
@@ -732,7 +698,6 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
 
           {!collapsed && isMenuOpen("training") && (
             <SubMenu>
-
               <SubLink
                 to="/training"
                 icon={<GraduationCap size={15} />}
@@ -744,10 +709,8 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
                 icon={<FileText size={15} />}
                 text="Certificates"
               />
-
             </SubMenu>
           )}
-
 
           {/* Contributions */}
 
@@ -761,7 +724,6 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
 
           {!collapsed && isMenuOpen("contributions") && (
             <SubMenu>
-
               <SubLink
                 to="/contributions"
                 icon={<HandCoins size={15} />}
@@ -779,19 +741,14 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
                 icon={<FileText size={15} />}
                 text="Records"
               />
-
             </SubMenu>
           )}
-
 
           {/* =====================================
               COMMUNICATION
           ====================================== */}
 
-          {!collapsed && (
-            <SectionTitle title="COMMUNICATION" />
-          )}
-
+          {!collapsed && <SectionTitle title="COMMUNICATION" />}
 
           {/* Communication */}
 
@@ -805,7 +762,6 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
 
           {!collapsed && isMenuOpen("communication") && (
             <SubMenu>
-
               <SubLink
                 to="/communication"
                 icon={<MessageCircle size={15} />}
@@ -817,10 +773,8 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
                 icon={<Phone size={15} />}
                 text="Phones"
               />
-
             </SubMenu>
           )}
-
 
           {/* Announcements */}
 
@@ -834,7 +788,6 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
 
           {!collapsed && isMenuOpen("announcements") && (
             <SubMenu>
-
               <SubLink
                 to="/announcements"
                 icon={<Megaphone size={15} />}
@@ -852,19 +805,14 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
                 icon={<MessageSquare size={15} />}
                 text="WhatsApp"
               />
-
             </SubMenu>
           )}
-
 
           {/* =====================================
               REPORTS
           ====================================== */}
 
-          {!collapsed && (
-            <SectionTitle title="REPORTS" />
-          )}
-
+          {!collapsed && <SectionTitle title="REPORTS" />}
 
           <ExpandableMenu
             title="Reports & Analytics"
@@ -876,7 +824,6 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
 
           {!collapsed && isMenuOpen("reports") && (
             <SubMenu>
-
               <SubLink
                 to="/reports"
                 icon={<FileText size={15} />}
@@ -888,19 +835,14 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
                 icon={<BarChart3 size={15} />}
                 text="Analytics"
               />
-
             </SubMenu>
           )}
-
 
           {/* =====================================
               SYSTEM
           ====================================== */}
 
-          {!collapsed && (
-            <SectionTitle title="SYSTEM" />
-          )}
-
+          {!collapsed && <SectionTitle title="SYSTEM" />}
 
           <ExpandableMenu
             title="Settings"
@@ -912,7 +854,6 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
 
           {!collapsed && isMenuOpen("settings") && (
             <SubMenu>
-
               <SubLink
                 to="/settings"
                 icon={<Settings size={15} />}
@@ -924,29 +865,21 @@ const Sidebar = ({ collapsed, setCollapsed }: SidebarProps) => {
                 icon={<Users size={15} />}
                 text="User Management"
               />
-
             </SubMenu>
           )}
-
         </div>
       </aside>
     </>
   );
 };
 
-
 /* =========================================================
    SECTION TITLE
 ========================================================= */
 
-const SectionTitle = ({
-  title,
-}: {
-  title: string;
-}) => {
+const SectionTitle = ({ title }: { title: string }) => {
   return (
     <div className="px-3 mt-6 mb-2">
-
       <p
         className="
           text-[10px]
@@ -962,11 +895,9 @@ const SectionTitle = ({
       >
         {title}
       </p>
-
     </div>
   );
 };
-
 
 /* =========================================================
    EXPANDABLE MENU
@@ -1021,56 +952,34 @@ const ExpandableMenu = ({
         mb-1
       `}
     >
-
       {/* Icon + title */}
 
       <div className="flex items-center gap-3 min-w-0">
+        <span className="shrink-0">{icon}</span>
 
-        <span className="shrink-0">
-          {icon}
-        </span>
-
-        {!collapsed && (
-          <span className="text-sm truncate">
-            {title}
-          </span>
-        )}
-
+        {!collapsed && <span className="text-sm truncate">{title}</span>}
       </div>
-
 
       {/* Arrow */}
 
       {!collapsed && (
         <>
           {open ? (
-            <ChevronDown
-              size={16}
-              className="shrink-0"
-            />
+            <ChevronDown size={16} className="shrink-0" />
           ) : (
-            <ChevronRight
-              size={16}
-              className="shrink-0"
-            />
+            <ChevronRight size={16} className="shrink-0" />
           )}
         </>
       )}
-
     </button>
   );
 };
-
 
 /* =========================================================
    SUBMENU CONTAINER
 ========================================================= */
 
-const SubMenu = ({
-  children,
-}: {
-  children: React.ReactNode;
-}) => {
+const SubMenu = ({ children }: { children: React.ReactNode }) => {
   return (
     <div
       className="
@@ -1091,7 +1000,6 @@ const SubMenu = ({
   );
 };
 
-
 /* =========================================================
    SUBMENU LINK
 ========================================================= */
@@ -1102,11 +1010,7 @@ interface SubLinkProps {
   text: string;
 }
 
-const SubLink = ({
-  to,
-  icon,
-  text,
-}: SubLinkProps) => {
+const SubLink = ({ to, icon, text }: SubLinkProps) => {
   return (
     <NavLink
       to={to}
@@ -1149,12 +1053,9 @@ const SubLink = ({
     >
       {icon}
 
-      <span>
-        {text}
-      </span>
+      <span>{text}</span>
     </NavLink>
   );
 };
-
 
 export default Sidebar;

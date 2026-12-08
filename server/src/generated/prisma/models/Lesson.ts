@@ -48,6 +48,7 @@ export type LessonMinAggregateOutputType = {
   childId: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  teacherId: string | null
 }
 
 export type LessonMaxAggregateOutputType = {
@@ -62,6 +63,7 @@ export type LessonMaxAggregateOutputType = {
   childId: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  teacherId: string | null
 }
 
 export type LessonCountAggregateOutputType = {
@@ -76,6 +78,7 @@ export type LessonCountAggregateOutputType = {
   childId: number
   createdAt: number
   updatedAt: number
+  teacherId: number
   _all: number
 }
 
@@ -102,6 +105,7 @@ export type LessonMinAggregateInputType = {
   childId?: true
   createdAt?: true
   updatedAt?: true
+  teacherId?: true
 }
 
 export type LessonMaxAggregateInputType = {
@@ -116,6 +120,7 @@ export type LessonMaxAggregateInputType = {
   childId?: true
   createdAt?: true
   updatedAt?: true
+  teacherId?: true
 }
 
 export type LessonCountAggregateInputType = {
@@ -130,6 +135,7 @@ export type LessonCountAggregateInputType = {
   childId?: true
   createdAt?: true
   updatedAt?: true
+  teacherId?: true
   _all?: true
 }
 
@@ -231,6 +237,7 @@ export type LessonGroupByOutputType = {
   childId: string
   createdAt: Date
   updatedAt: Date
+  teacherId: string | null
   _count: LessonCountAggregateOutputType | null
   _avg: LessonAvgAggregateOutputType | null
   _sum: LessonSumAggregateOutputType | null
@@ -268,7 +275,9 @@ export type LessonWhereInput = {
   childId?: Prisma.StringFilter<"Lesson"> | string
   createdAt?: Prisma.DateTimeFilter<"Lesson"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Lesson"> | Date | string
+  teacherId?: Prisma.StringNullableFilter<"Lesson"> | string | null
   child?: Prisma.XOR<Prisma.ChildScalarRelationFilter, Prisma.ChildWhereInput>
+  teacherRef?: Prisma.XOR<Prisma.TeacherNullableScalarRelationFilter, Prisma.TeacherWhereInput> | null
 }
 
 export type LessonOrderByWithRelationInput = {
@@ -283,7 +292,9 @@ export type LessonOrderByWithRelationInput = {
   childId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  teacherId?: Prisma.SortOrderInput | Prisma.SortOrder
   child?: Prisma.ChildOrderByWithRelationInput
+  teacherRef?: Prisma.TeacherOrderByWithRelationInput
 }
 
 export type LessonWhereUniqueInput = Prisma.AtLeast<{
@@ -301,7 +312,9 @@ export type LessonWhereUniqueInput = Prisma.AtLeast<{
   childId?: Prisma.StringFilter<"Lesson"> | string
   createdAt?: Prisma.DateTimeFilter<"Lesson"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Lesson"> | Date | string
+  teacherId?: Prisma.StringNullableFilter<"Lesson"> | string | null
   child?: Prisma.XOR<Prisma.ChildScalarRelationFilter, Prisma.ChildWhereInput>
+  teacherRef?: Prisma.XOR<Prisma.TeacherNullableScalarRelationFilter, Prisma.TeacherWhereInput> | null
 }, "id">
 
 export type LessonOrderByWithAggregationInput = {
@@ -316,6 +329,7 @@ export type LessonOrderByWithAggregationInput = {
   childId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  teacherId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.LessonCountOrderByAggregateInput
   _avg?: Prisma.LessonAvgOrderByAggregateInput
   _max?: Prisma.LessonMaxOrderByAggregateInput
@@ -338,6 +352,7 @@ export type LessonScalarWhereWithAggregatesInput = {
   childId?: Prisma.StringWithAggregatesFilter<"Lesson"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Lesson"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Lesson"> | Date | string
+  teacherId?: Prisma.StringNullableWithAggregatesFilter<"Lesson"> | string | null
 }
 
 export type LessonCreateInput = {
@@ -352,6 +367,7 @@ export type LessonCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   child: Prisma.ChildCreateNestedOneWithoutLessonsInput
+  teacherRef?: Prisma.TeacherCreateNestedOneWithoutLessonsInput
 }
 
 export type LessonUncheckedCreateInput = {
@@ -366,6 +382,7 @@ export type LessonUncheckedCreateInput = {
   childId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  teacherId?: string | null
 }
 
 export type LessonUpdateInput = {
@@ -380,6 +397,7 @@ export type LessonUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   child?: Prisma.ChildUpdateOneRequiredWithoutLessonsNestedInput
+  teacherRef?: Prisma.TeacherUpdateOneWithoutLessonsNestedInput
 }
 
 export type LessonUncheckedUpdateInput = {
@@ -394,6 +412,7 @@ export type LessonUncheckedUpdateInput = {
   childId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type LessonCreateManyInput = {
@@ -408,6 +427,7 @@ export type LessonCreateManyInput = {
   childId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  teacherId?: string | null
 }
 
 export type LessonUpdateManyMutationInput = {
@@ -435,6 +455,7 @@ export type LessonUncheckedUpdateManyInput = {
   childId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type LessonListRelationFilter = {
@@ -459,6 +480,7 @@ export type LessonCountOrderByAggregateInput = {
   childId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  teacherId?: Prisma.SortOrder
 }
 
 export type LessonAvgOrderByAggregateInput = {
@@ -478,6 +500,7 @@ export type LessonMaxOrderByAggregateInput = {
   childId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  teacherId?: Prisma.SortOrder
 }
 
 export type LessonMinOrderByAggregateInput = {
@@ -492,11 +515,54 @@ export type LessonMinOrderByAggregateInput = {
   childId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  teacherId?: Prisma.SortOrder
 }
 
 export type LessonSumOrderByAggregateInput = {
   progress?: Prisma.SortOrder
   score?: Prisma.SortOrder
+}
+
+export type LessonCreateNestedManyWithoutTeacherRefInput = {
+  create?: Prisma.XOR<Prisma.LessonCreateWithoutTeacherRefInput, Prisma.LessonUncheckedCreateWithoutTeacherRefInput> | Prisma.LessonCreateWithoutTeacherRefInput[] | Prisma.LessonUncheckedCreateWithoutTeacherRefInput[]
+  connectOrCreate?: Prisma.LessonCreateOrConnectWithoutTeacherRefInput | Prisma.LessonCreateOrConnectWithoutTeacherRefInput[]
+  createMany?: Prisma.LessonCreateManyTeacherRefInputEnvelope
+  connect?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[]
+}
+
+export type LessonUncheckedCreateNestedManyWithoutTeacherRefInput = {
+  create?: Prisma.XOR<Prisma.LessonCreateWithoutTeacherRefInput, Prisma.LessonUncheckedCreateWithoutTeacherRefInput> | Prisma.LessonCreateWithoutTeacherRefInput[] | Prisma.LessonUncheckedCreateWithoutTeacherRefInput[]
+  connectOrCreate?: Prisma.LessonCreateOrConnectWithoutTeacherRefInput | Prisma.LessonCreateOrConnectWithoutTeacherRefInput[]
+  createMany?: Prisma.LessonCreateManyTeacherRefInputEnvelope
+  connect?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[]
+}
+
+export type LessonUpdateManyWithoutTeacherRefNestedInput = {
+  create?: Prisma.XOR<Prisma.LessonCreateWithoutTeacherRefInput, Prisma.LessonUncheckedCreateWithoutTeacherRefInput> | Prisma.LessonCreateWithoutTeacherRefInput[] | Prisma.LessonUncheckedCreateWithoutTeacherRefInput[]
+  connectOrCreate?: Prisma.LessonCreateOrConnectWithoutTeacherRefInput | Prisma.LessonCreateOrConnectWithoutTeacherRefInput[]
+  upsert?: Prisma.LessonUpsertWithWhereUniqueWithoutTeacherRefInput | Prisma.LessonUpsertWithWhereUniqueWithoutTeacherRefInput[]
+  createMany?: Prisma.LessonCreateManyTeacherRefInputEnvelope
+  set?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[]
+  disconnect?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[]
+  delete?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[]
+  connect?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[]
+  update?: Prisma.LessonUpdateWithWhereUniqueWithoutTeacherRefInput | Prisma.LessonUpdateWithWhereUniqueWithoutTeacherRefInput[]
+  updateMany?: Prisma.LessonUpdateManyWithWhereWithoutTeacherRefInput | Prisma.LessonUpdateManyWithWhereWithoutTeacherRefInput[]
+  deleteMany?: Prisma.LessonScalarWhereInput | Prisma.LessonScalarWhereInput[]
+}
+
+export type LessonUncheckedUpdateManyWithoutTeacherRefNestedInput = {
+  create?: Prisma.XOR<Prisma.LessonCreateWithoutTeacherRefInput, Prisma.LessonUncheckedCreateWithoutTeacherRefInput> | Prisma.LessonCreateWithoutTeacherRefInput[] | Prisma.LessonUncheckedCreateWithoutTeacherRefInput[]
+  connectOrCreate?: Prisma.LessonCreateOrConnectWithoutTeacherRefInput | Prisma.LessonCreateOrConnectWithoutTeacherRefInput[]
+  upsert?: Prisma.LessonUpsertWithWhereUniqueWithoutTeacherRefInput | Prisma.LessonUpsertWithWhereUniqueWithoutTeacherRefInput[]
+  createMany?: Prisma.LessonCreateManyTeacherRefInputEnvelope
+  set?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[]
+  disconnect?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[]
+  delete?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[]
+  connect?: Prisma.LessonWhereUniqueInput | Prisma.LessonWhereUniqueInput[]
+  update?: Prisma.LessonUpdateWithWhereUniqueWithoutTeacherRefInput | Prisma.LessonUpdateWithWhereUniqueWithoutTeacherRefInput[]
+  updateMany?: Prisma.LessonUpdateManyWithWhereWithoutTeacherRefInput | Prisma.LessonUpdateManyWithWhereWithoutTeacherRefInput[]
+  deleteMany?: Prisma.LessonScalarWhereInput | Prisma.LessonScalarWhereInput[]
 }
 
 export type LessonCreateNestedManyWithoutChildInput = {
@@ -553,6 +619,78 @@ export type NullableIntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type LessonCreateWithoutTeacherRefInput = {
+  id?: string
+  title: string
+  category: string
+  date: Date | string
+  progress: number
+  status: $Enums.LessonStatus
+  score?: number | null
+  teacher: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  child: Prisma.ChildCreateNestedOneWithoutLessonsInput
+}
+
+export type LessonUncheckedCreateWithoutTeacherRefInput = {
+  id?: string
+  title: string
+  category: string
+  date: Date | string
+  progress: number
+  status: $Enums.LessonStatus
+  score?: number | null
+  teacher: string
+  childId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type LessonCreateOrConnectWithoutTeacherRefInput = {
+  where: Prisma.LessonWhereUniqueInput
+  create: Prisma.XOR<Prisma.LessonCreateWithoutTeacherRefInput, Prisma.LessonUncheckedCreateWithoutTeacherRefInput>
+}
+
+export type LessonCreateManyTeacherRefInputEnvelope = {
+  data: Prisma.LessonCreateManyTeacherRefInput | Prisma.LessonCreateManyTeacherRefInput[]
+  skipDuplicates?: boolean
+}
+
+export type LessonUpsertWithWhereUniqueWithoutTeacherRefInput = {
+  where: Prisma.LessonWhereUniqueInput
+  update: Prisma.XOR<Prisma.LessonUpdateWithoutTeacherRefInput, Prisma.LessonUncheckedUpdateWithoutTeacherRefInput>
+  create: Prisma.XOR<Prisma.LessonCreateWithoutTeacherRefInput, Prisma.LessonUncheckedCreateWithoutTeacherRefInput>
+}
+
+export type LessonUpdateWithWhereUniqueWithoutTeacherRefInput = {
+  where: Prisma.LessonWhereUniqueInput
+  data: Prisma.XOR<Prisma.LessonUpdateWithoutTeacherRefInput, Prisma.LessonUncheckedUpdateWithoutTeacherRefInput>
+}
+
+export type LessonUpdateManyWithWhereWithoutTeacherRefInput = {
+  where: Prisma.LessonScalarWhereInput
+  data: Prisma.XOR<Prisma.LessonUpdateManyMutationInput, Prisma.LessonUncheckedUpdateManyWithoutTeacherRefInput>
+}
+
+export type LessonScalarWhereInput = {
+  AND?: Prisma.LessonScalarWhereInput | Prisma.LessonScalarWhereInput[]
+  OR?: Prisma.LessonScalarWhereInput[]
+  NOT?: Prisma.LessonScalarWhereInput | Prisma.LessonScalarWhereInput[]
+  id?: Prisma.StringFilter<"Lesson"> | string
+  title?: Prisma.StringFilter<"Lesson"> | string
+  category?: Prisma.StringFilter<"Lesson"> | string
+  date?: Prisma.DateTimeFilter<"Lesson"> | Date | string
+  progress?: Prisma.IntFilter<"Lesson"> | number
+  status?: Prisma.EnumLessonStatusFilter<"Lesson"> | $Enums.LessonStatus
+  score?: Prisma.IntNullableFilter<"Lesson"> | number | null
+  teacher?: Prisma.StringFilter<"Lesson"> | string
+  childId?: Prisma.StringFilter<"Lesson"> | string
+  createdAt?: Prisma.DateTimeFilter<"Lesson"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Lesson"> | Date | string
+  teacherId?: Prisma.StringNullableFilter<"Lesson"> | string | null
+}
+
 export type LessonCreateWithoutChildInput = {
   id?: string
   title: string
@@ -564,6 +702,7 @@ export type LessonCreateWithoutChildInput = {
   teacher: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  teacherRef?: Prisma.TeacherCreateNestedOneWithoutLessonsInput
 }
 
 export type LessonUncheckedCreateWithoutChildInput = {
@@ -577,6 +716,7 @@ export type LessonUncheckedCreateWithoutChildInput = {
   teacher: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  teacherId?: string | null
 }
 
 export type LessonCreateOrConnectWithoutChildInput = {
@@ -605,21 +745,60 @@ export type LessonUpdateManyWithWhereWithoutChildInput = {
   data: Prisma.XOR<Prisma.LessonUpdateManyMutationInput, Prisma.LessonUncheckedUpdateManyWithoutChildInput>
 }
 
-export type LessonScalarWhereInput = {
-  AND?: Prisma.LessonScalarWhereInput | Prisma.LessonScalarWhereInput[]
-  OR?: Prisma.LessonScalarWhereInput[]
-  NOT?: Prisma.LessonScalarWhereInput | Prisma.LessonScalarWhereInput[]
-  id?: Prisma.StringFilter<"Lesson"> | string
-  title?: Prisma.StringFilter<"Lesson"> | string
-  category?: Prisma.StringFilter<"Lesson"> | string
-  date?: Prisma.DateTimeFilter<"Lesson"> | Date | string
-  progress?: Prisma.IntFilter<"Lesson"> | number
-  status?: Prisma.EnumLessonStatusFilter<"Lesson"> | $Enums.LessonStatus
-  score?: Prisma.IntNullableFilter<"Lesson"> | number | null
-  teacher?: Prisma.StringFilter<"Lesson"> | string
-  childId?: Prisma.StringFilter<"Lesson"> | string
-  createdAt?: Prisma.DateTimeFilter<"Lesson"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Lesson"> | Date | string
+export type LessonCreateManyTeacherRefInput = {
+  id?: string
+  title: string
+  category: string
+  date: Date | string
+  progress: number
+  status: $Enums.LessonStatus
+  score?: number | null
+  teacher: string
+  childId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type LessonUpdateWithoutTeacherRefInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumLessonStatusFieldUpdateOperationsInput | $Enums.LessonStatus
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  teacher?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  child?: Prisma.ChildUpdateOneRequiredWithoutLessonsNestedInput
+}
+
+export type LessonUncheckedUpdateWithoutTeacherRefInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumLessonStatusFieldUpdateOperationsInput | $Enums.LessonStatus
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  teacher?: Prisma.StringFieldUpdateOperationsInput | string
+  childId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type LessonUncheckedUpdateManyWithoutTeacherRefInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumLessonStatusFieldUpdateOperationsInput | $Enums.LessonStatus
+  score?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  teacher?: Prisma.StringFieldUpdateOperationsInput | string
+  childId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type LessonCreateManyChildInput = {
@@ -633,6 +812,7 @@ export type LessonCreateManyChildInput = {
   teacher: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  teacherId?: string | null
 }
 
 export type LessonUpdateWithoutChildInput = {
@@ -646,6 +826,7 @@ export type LessonUpdateWithoutChildInput = {
   teacher?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherRef?: Prisma.TeacherUpdateOneWithoutLessonsNestedInput
 }
 
 export type LessonUncheckedUpdateWithoutChildInput = {
@@ -659,6 +840,7 @@ export type LessonUncheckedUpdateWithoutChildInput = {
   teacher?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type LessonUncheckedUpdateManyWithoutChildInput = {
@@ -672,6 +854,7 @@ export type LessonUncheckedUpdateManyWithoutChildInput = {
   teacher?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -688,7 +871,9 @@ export type LessonSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   childId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  teacherId?: boolean
   child?: boolean | Prisma.ChildDefaultArgs<ExtArgs>
+  teacherRef?: boolean | Prisma.Lesson$teacherRefArgs<ExtArgs>
 }, ExtArgs["result"]["lesson"]>
 
 export type LessonSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -703,7 +888,9 @@ export type LessonSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   childId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  teacherId?: boolean
   child?: boolean | Prisma.ChildDefaultArgs<ExtArgs>
+  teacherRef?: boolean | Prisma.Lesson$teacherRefArgs<ExtArgs>
 }, ExtArgs["result"]["lesson"]>
 
 export type LessonSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -718,7 +905,9 @@ export type LessonSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   childId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  teacherId?: boolean
   child?: boolean | Prisma.ChildDefaultArgs<ExtArgs>
+  teacherRef?: boolean | Prisma.Lesson$teacherRefArgs<ExtArgs>
 }, ExtArgs["result"]["lesson"]>
 
 export type LessonSelectScalar = {
@@ -733,23 +922,28 @@ export type LessonSelectScalar = {
   childId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  teacherId?: boolean
 }
 
-export type LessonOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "category" | "date" | "progress" | "status" | "score" | "teacher" | "childId" | "createdAt" | "updatedAt", ExtArgs["result"]["lesson"]>
+export type LessonOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "category" | "date" | "progress" | "status" | "score" | "teacher" | "childId" | "createdAt" | "updatedAt" | "teacherId", ExtArgs["result"]["lesson"]>
 export type LessonInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   child?: boolean | Prisma.ChildDefaultArgs<ExtArgs>
+  teacherRef?: boolean | Prisma.Lesson$teacherRefArgs<ExtArgs>
 }
 export type LessonIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   child?: boolean | Prisma.ChildDefaultArgs<ExtArgs>
+  teacherRef?: boolean | Prisma.Lesson$teacherRefArgs<ExtArgs>
 }
 export type LessonIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   child?: boolean | Prisma.ChildDefaultArgs<ExtArgs>
+  teacherRef?: boolean | Prisma.Lesson$teacherRefArgs<ExtArgs>
 }
 
 export type $LessonPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Lesson"
   objects: {
     child: Prisma.$ChildPayload<ExtArgs>
+    teacherRef: Prisma.$TeacherPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -763,6 +957,7 @@ export type $LessonPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     childId: string
     createdAt: Date
     updatedAt: Date
+    teacherId: string | null
   }, ExtArgs["result"]["lesson"]>
   composites: {}
 }
@@ -1158,6 +1353,7 @@ readonly fields: LessonFieldRefs;
 export interface Prisma__LessonClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   child<T extends Prisma.ChildDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChildDefaultArgs<ExtArgs>>): Prisma.Prisma__ChildClient<runtime.Types.Result.GetResult<Prisma.$ChildPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  teacherRef<T extends Prisma.Lesson$teacherRefArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Lesson$teacherRefArgs<ExtArgs>>): Prisma.Prisma__TeacherClient<runtime.Types.Result.GetResult<Prisma.$TeacherPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1198,6 +1394,7 @@ export interface LessonFieldRefs {
   readonly childId: Prisma.FieldRef<"Lesson", 'String'>
   readonly createdAt: Prisma.FieldRef<"Lesson", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Lesson", 'DateTime'>
+  readonly teacherId: Prisma.FieldRef<"Lesson", 'String'>
 }
     
 
@@ -1596,6 +1793,25 @@ export type LessonDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Limit how many Lessons to delete.
    */
   limit?: number
+}
+
+/**
+ * Lesson.teacherRef
+ */
+export type Lesson$teacherRefArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Teacher
+   */
+  select?: Prisma.TeacherSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Teacher
+   */
+  omit?: Prisma.TeacherOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeacherInclude<ExtArgs> | null
+  where?: Prisma.TeacherWhereInput
 }
 
 /**

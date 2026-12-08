@@ -186,11 +186,14 @@ const AddChild = () => {
       // STEP 3: Go back to All Children
       // =====================================================
       navigate("/children");
-    } catch (error) {
-      console.error("Failed to register child:", error);
+    } catch (error: any) {
+      console.error("Registration error:", error);
+      console.error("HTTP status:", error.response?.status);
+      console.error("Backend response:", error.response?.data);
 
       setError(
-        "Failed to register child. Please check the details and try again.",
+        error.response?.data?.message ||
+          "Failed to register child. Please try again.",
       );
     } finally {
       setLoading(false);

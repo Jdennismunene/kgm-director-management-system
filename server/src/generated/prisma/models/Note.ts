@@ -34,6 +34,7 @@ export type NoteMinAggregateOutputType = {
   type: $Enums.NoteType | null
   pinned: boolean | null
   childId: string | null
+  teacherId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -48,6 +49,7 @@ export type NoteMaxAggregateOutputType = {
   type: $Enums.NoteType | null
   pinned: boolean | null
   childId: string | null
+  teacherId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -62,6 +64,7 @@ export type NoteCountAggregateOutputType = {
   type: number
   pinned: number
   childId: number
+  teacherId: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -78,6 +81,7 @@ export type NoteMinAggregateInputType = {
   type?: true
   pinned?: true
   childId?: true
+  teacherId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -92,6 +96,7 @@ export type NoteMaxAggregateInputType = {
   type?: true
   pinned?: true
   childId?: true
+  teacherId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -106,6 +111,7 @@ export type NoteCountAggregateInputType = {
   type?: true
   pinned?: true
   childId?: true
+  teacherId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -193,6 +199,7 @@ export type NoteGroupByOutputType = {
   type: $Enums.NoteType
   pinned: boolean
   childId: string
+  teacherId: string | null
   createdAt: Date
   updatedAt: Date
   _count: NoteCountAggregateOutputType | null
@@ -228,9 +235,11 @@ export type NoteWhereInput = {
   type?: Prisma.EnumNoteTypeFilter<"Note"> | $Enums.NoteType
   pinned?: Prisma.BoolFilter<"Note"> | boolean
   childId?: Prisma.StringFilter<"Note"> | string
+  teacherId?: Prisma.StringNullableFilter<"Note"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Note"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Note"> | Date | string
   child?: Prisma.XOR<Prisma.ChildScalarRelationFilter, Prisma.ChildWhereInput>
+  teacherRef?: Prisma.XOR<Prisma.TeacherNullableScalarRelationFilter, Prisma.TeacherWhereInput> | null
 }
 
 export type NoteOrderByWithRelationInput = {
@@ -243,9 +252,11 @@ export type NoteOrderByWithRelationInput = {
   type?: Prisma.SortOrder
   pinned?: Prisma.SortOrder
   childId?: Prisma.SortOrder
+  teacherId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   child?: Prisma.ChildOrderByWithRelationInput
+  teacherRef?: Prisma.TeacherOrderByWithRelationInput
 }
 
 export type NoteWhereUniqueInput = Prisma.AtLeast<{
@@ -261,9 +272,11 @@ export type NoteWhereUniqueInput = Prisma.AtLeast<{
   type?: Prisma.EnumNoteTypeFilter<"Note"> | $Enums.NoteType
   pinned?: Prisma.BoolFilter<"Note"> | boolean
   childId?: Prisma.StringFilter<"Note"> | string
+  teacherId?: Prisma.StringNullableFilter<"Note"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Note"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Note"> | Date | string
   child?: Prisma.XOR<Prisma.ChildScalarRelationFilter, Prisma.ChildWhereInput>
+  teacherRef?: Prisma.XOR<Prisma.TeacherNullableScalarRelationFilter, Prisma.TeacherWhereInput> | null
 }, "id">
 
 export type NoteOrderByWithAggregationInput = {
@@ -276,6 +289,7 @@ export type NoteOrderByWithAggregationInput = {
   type?: Prisma.SortOrder
   pinned?: Prisma.SortOrder
   childId?: Prisma.SortOrder
+  teacherId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.NoteCountOrderByAggregateInput
@@ -296,6 +310,7 @@ export type NoteScalarWhereWithAggregatesInput = {
   type?: Prisma.EnumNoteTypeWithAggregatesFilter<"Note"> | $Enums.NoteType
   pinned?: Prisma.BoolWithAggregatesFilter<"Note"> | boolean
   childId?: Prisma.StringWithAggregatesFilter<"Note"> | string
+  teacherId?: Prisma.StringNullableWithAggregatesFilter<"Note"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Note"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Note"> | Date | string
 }
@@ -312,6 +327,7 @@ export type NoteCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   child: Prisma.ChildCreateNestedOneWithoutNotesInput
+  teacherRef?: Prisma.TeacherCreateNestedOneWithoutNotesInput
 }
 
 export type NoteUncheckedCreateInput = {
@@ -324,6 +340,7 @@ export type NoteUncheckedCreateInput = {
   type?: $Enums.NoteType
   pinned?: boolean
   childId: string
+  teacherId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -340,6 +357,7 @@ export type NoteUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   child?: Prisma.ChildUpdateOneRequiredWithoutNotesNestedInput
+  teacherRef?: Prisma.TeacherUpdateOneWithoutNotesNestedInput
 }
 
 export type NoteUncheckedUpdateInput = {
@@ -352,6 +370,7 @@ export type NoteUncheckedUpdateInput = {
   type?: Prisma.EnumNoteTypeFieldUpdateOperationsInput | $Enums.NoteType
   pinned?: Prisma.BoolFieldUpdateOperationsInput | boolean
   childId?: Prisma.StringFieldUpdateOperationsInput | string
+  teacherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -366,6 +385,7 @@ export type NoteCreateManyInput = {
   type?: $Enums.NoteType
   pinned?: boolean
   childId: string
+  teacherId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -393,6 +413,7 @@ export type NoteUncheckedUpdateManyInput = {
   type?: Prisma.EnumNoteTypeFieldUpdateOperationsInput | $Enums.NoteType
   pinned?: Prisma.BoolFieldUpdateOperationsInput | boolean
   childId?: Prisma.StringFieldUpdateOperationsInput | string
+  teacherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -417,6 +438,7 @@ export type NoteCountOrderByAggregateInput = {
   type?: Prisma.SortOrder
   pinned?: Prisma.SortOrder
   childId?: Prisma.SortOrder
+  teacherId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -431,6 +453,7 @@ export type NoteMaxOrderByAggregateInput = {
   type?: Prisma.SortOrder
   pinned?: Prisma.SortOrder
   childId?: Prisma.SortOrder
+  teacherId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -445,8 +468,51 @@ export type NoteMinOrderByAggregateInput = {
   type?: Prisma.SortOrder
   pinned?: Prisma.SortOrder
   childId?: Prisma.SortOrder
+  teacherId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type NoteCreateNestedManyWithoutTeacherRefInput = {
+  create?: Prisma.XOR<Prisma.NoteCreateWithoutTeacherRefInput, Prisma.NoteUncheckedCreateWithoutTeacherRefInput> | Prisma.NoteCreateWithoutTeacherRefInput[] | Prisma.NoteUncheckedCreateWithoutTeacherRefInput[]
+  connectOrCreate?: Prisma.NoteCreateOrConnectWithoutTeacherRefInput | Prisma.NoteCreateOrConnectWithoutTeacherRefInput[]
+  createMany?: Prisma.NoteCreateManyTeacherRefInputEnvelope
+  connect?: Prisma.NoteWhereUniqueInput | Prisma.NoteWhereUniqueInput[]
+}
+
+export type NoteUncheckedCreateNestedManyWithoutTeacherRefInput = {
+  create?: Prisma.XOR<Prisma.NoteCreateWithoutTeacherRefInput, Prisma.NoteUncheckedCreateWithoutTeacherRefInput> | Prisma.NoteCreateWithoutTeacherRefInput[] | Prisma.NoteUncheckedCreateWithoutTeacherRefInput[]
+  connectOrCreate?: Prisma.NoteCreateOrConnectWithoutTeacherRefInput | Prisma.NoteCreateOrConnectWithoutTeacherRefInput[]
+  createMany?: Prisma.NoteCreateManyTeacherRefInputEnvelope
+  connect?: Prisma.NoteWhereUniqueInput | Prisma.NoteWhereUniqueInput[]
+}
+
+export type NoteUpdateManyWithoutTeacherRefNestedInput = {
+  create?: Prisma.XOR<Prisma.NoteCreateWithoutTeacherRefInput, Prisma.NoteUncheckedCreateWithoutTeacherRefInput> | Prisma.NoteCreateWithoutTeacherRefInput[] | Prisma.NoteUncheckedCreateWithoutTeacherRefInput[]
+  connectOrCreate?: Prisma.NoteCreateOrConnectWithoutTeacherRefInput | Prisma.NoteCreateOrConnectWithoutTeacherRefInput[]
+  upsert?: Prisma.NoteUpsertWithWhereUniqueWithoutTeacherRefInput | Prisma.NoteUpsertWithWhereUniqueWithoutTeacherRefInput[]
+  createMany?: Prisma.NoteCreateManyTeacherRefInputEnvelope
+  set?: Prisma.NoteWhereUniqueInput | Prisma.NoteWhereUniqueInput[]
+  disconnect?: Prisma.NoteWhereUniqueInput | Prisma.NoteWhereUniqueInput[]
+  delete?: Prisma.NoteWhereUniqueInput | Prisma.NoteWhereUniqueInput[]
+  connect?: Prisma.NoteWhereUniqueInput | Prisma.NoteWhereUniqueInput[]
+  update?: Prisma.NoteUpdateWithWhereUniqueWithoutTeacherRefInput | Prisma.NoteUpdateWithWhereUniqueWithoutTeacherRefInput[]
+  updateMany?: Prisma.NoteUpdateManyWithWhereWithoutTeacherRefInput | Prisma.NoteUpdateManyWithWhereWithoutTeacherRefInput[]
+  deleteMany?: Prisma.NoteScalarWhereInput | Prisma.NoteScalarWhereInput[]
+}
+
+export type NoteUncheckedUpdateManyWithoutTeacherRefNestedInput = {
+  create?: Prisma.XOR<Prisma.NoteCreateWithoutTeacherRefInput, Prisma.NoteUncheckedCreateWithoutTeacherRefInput> | Prisma.NoteCreateWithoutTeacherRefInput[] | Prisma.NoteUncheckedCreateWithoutTeacherRefInput[]
+  connectOrCreate?: Prisma.NoteCreateOrConnectWithoutTeacherRefInput | Prisma.NoteCreateOrConnectWithoutTeacherRefInput[]
+  upsert?: Prisma.NoteUpsertWithWhereUniqueWithoutTeacherRefInput | Prisma.NoteUpsertWithWhereUniqueWithoutTeacherRefInput[]
+  createMany?: Prisma.NoteCreateManyTeacherRefInputEnvelope
+  set?: Prisma.NoteWhereUniqueInput | Prisma.NoteWhereUniqueInput[]
+  disconnect?: Prisma.NoteWhereUniqueInput | Prisma.NoteWhereUniqueInput[]
+  delete?: Prisma.NoteWhereUniqueInput | Prisma.NoteWhereUniqueInput[]
+  connect?: Prisma.NoteWhereUniqueInput | Prisma.NoteWhereUniqueInput[]
+  update?: Prisma.NoteUpdateWithWhereUniqueWithoutTeacherRefInput | Prisma.NoteUpdateWithWhereUniqueWithoutTeacherRefInput[]
+  updateMany?: Prisma.NoteUpdateManyWithWhereWithoutTeacherRefInput | Prisma.NoteUpdateManyWithWhereWithoutTeacherRefInput[]
+  deleteMany?: Prisma.NoteScalarWhereInput | Prisma.NoteScalarWhereInput[]
 }
 
 export type NoteCreateNestedManyWithoutChildInput = {
@@ -495,6 +561,78 @@ export type EnumNoteTypeFieldUpdateOperationsInput = {
   set?: $Enums.NoteType
 }
 
+export type NoteCreateWithoutTeacherRefInput = {
+  id?: string
+  title: string
+  content: string
+  author: string
+  role: string
+  date?: Date | string
+  type?: $Enums.NoteType
+  pinned?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  child: Prisma.ChildCreateNestedOneWithoutNotesInput
+}
+
+export type NoteUncheckedCreateWithoutTeacherRefInput = {
+  id?: string
+  title: string
+  content: string
+  author: string
+  role: string
+  date?: Date | string
+  type?: $Enums.NoteType
+  pinned?: boolean
+  childId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type NoteCreateOrConnectWithoutTeacherRefInput = {
+  where: Prisma.NoteWhereUniqueInput
+  create: Prisma.XOR<Prisma.NoteCreateWithoutTeacherRefInput, Prisma.NoteUncheckedCreateWithoutTeacherRefInput>
+}
+
+export type NoteCreateManyTeacherRefInputEnvelope = {
+  data: Prisma.NoteCreateManyTeacherRefInput | Prisma.NoteCreateManyTeacherRefInput[]
+  skipDuplicates?: boolean
+}
+
+export type NoteUpsertWithWhereUniqueWithoutTeacherRefInput = {
+  where: Prisma.NoteWhereUniqueInput
+  update: Prisma.XOR<Prisma.NoteUpdateWithoutTeacherRefInput, Prisma.NoteUncheckedUpdateWithoutTeacherRefInput>
+  create: Prisma.XOR<Prisma.NoteCreateWithoutTeacherRefInput, Prisma.NoteUncheckedCreateWithoutTeacherRefInput>
+}
+
+export type NoteUpdateWithWhereUniqueWithoutTeacherRefInput = {
+  where: Prisma.NoteWhereUniqueInput
+  data: Prisma.XOR<Prisma.NoteUpdateWithoutTeacherRefInput, Prisma.NoteUncheckedUpdateWithoutTeacherRefInput>
+}
+
+export type NoteUpdateManyWithWhereWithoutTeacherRefInput = {
+  where: Prisma.NoteScalarWhereInput
+  data: Prisma.XOR<Prisma.NoteUpdateManyMutationInput, Prisma.NoteUncheckedUpdateManyWithoutTeacherRefInput>
+}
+
+export type NoteScalarWhereInput = {
+  AND?: Prisma.NoteScalarWhereInput | Prisma.NoteScalarWhereInput[]
+  OR?: Prisma.NoteScalarWhereInput[]
+  NOT?: Prisma.NoteScalarWhereInput | Prisma.NoteScalarWhereInput[]
+  id?: Prisma.StringFilter<"Note"> | string
+  title?: Prisma.StringFilter<"Note"> | string
+  content?: Prisma.StringFilter<"Note"> | string
+  author?: Prisma.StringFilter<"Note"> | string
+  role?: Prisma.StringFilter<"Note"> | string
+  date?: Prisma.DateTimeFilter<"Note"> | Date | string
+  type?: Prisma.EnumNoteTypeFilter<"Note"> | $Enums.NoteType
+  pinned?: Prisma.BoolFilter<"Note"> | boolean
+  childId?: Prisma.StringFilter<"Note"> | string
+  teacherId?: Prisma.StringNullableFilter<"Note"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"Note"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Note"> | Date | string
+}
+
 export type NoteCreateWithoutChildInput = {
   id?: string
   title: string
@@ -506,6 +644,7 @@ export type NoteCreateWithoutChildInput = {
   pinned?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  teacherRef?: Prisma.TeacherCreateNestedOneWithoutNotesInput
 }
 
 export type NoteUncheckedCreateWithoutChildInput = {
@@ -517,6 +656,7 @@ export type NoteUncheckedCreateWithoutChildInput = {
   date?: Date | string
   type?: $Enums.NoteType
   pinned?: boolean
+  teacherId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -547,21 +687,60 @@ export type NoteUpdateManyWithWhereWithoutChildInput = {
   data: Prisma.XOR<Prisma.NoteUpdateManyMutationInput, Prisma.NoteUncheckedUpdateManyWithoutChildInput>
 }
 
-export type NoteScalarWhereInput = {
-  AND?: Prisma.NoteScalarWhereInput | Prisma.NoteScalarWhereInput[]
-  OR?: Prisma.NoteScalarWhereInput[]
-  NOT?: Prisma.NoteScalarWhereInput | Prisma.NoteScalarWhereInput[]
-  id?: Prisma.StringFilter<"Note"> | string
-  title?: Prisma.StringFilter<"Note"> | string
-  content?: Prisma.StringFilter<"Note"> | string
-  author?: Prisma.StringFilter<"Note"> | string
-  role?: Prisma.StringFilter<"Note"> | string
-  date?: Prisma.DateTimeFilter<"Note"> | Date | string
-  type?: Prisma.EnumNoteTypeFilter<"Note"> | $Enums.NoteType
-  pinned?: Prisma.BoolFilter<"Note"> | boolean
-  childId?: Prisma.StringFilter<"Note"> | string
-  createdAt?: Prisma.DateTimeFilter<"Note"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Note"> | Date | string
+export type NoteCreateManyTeacherRefInput = {
+  id?: string
+  title: string
+  content: string
+  author: string
+  role: string
+  date?: Date | string
+  type?: $Enums.NoteType
+  pinned?: boolean
+  childId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type NoteUpdateWithoutTeacherRefInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  content?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  type?: Prisma.EnumNoteTypeFieldUpdateOperationsInput | $Enums.NoteType
+  pinned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  child?: Prisma.ChildUpdateOneRequiredWithoutNotesNestedInput
+}
+
+export type NoteUncheckedUpdateWithoutTeacherRefInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  content?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  type?: Prisma.EnumNoteTypeFieldUpdateOperationsInput | $Enums.NoteType
+  pinned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  childId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type NoteUncheckedUpdateManyWithoutTeacherRefInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  content?: Prisma.StringFieldUpdateOperationsInput | string
+  author?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  type?: Prisma.EnumNoteTypeFieldUpdateOperationsInput | $Enums.NoteType
+  pinned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  childId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type NoteCreateManyChildInput = {
@@ -573,6 +752,7 @@ export type NoteCreateManyChildInput = {
   date?: Date | string
   type?: $Enums.NoteType
   pinned?: boolean
+  teacherId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -588,6 +768,7 @@ export type NoteUpdateWithoutChildInput = {
   pinned?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teacherRef?: Prisma.TeacherUpdateOneWithoutNotesNestedInput
 }
 
 export type NoteUncheckedUpdateWithoutChildInput = {
@@ -599,6 +780,7 @@ export type NoteUncheckedUpdateWithoutChildInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   type?: Prisma.EnumNoteTypeFieldUpdateOperationsInput | $Enums.NoteType
   pinned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  teacherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -612,6 +794,7 @@ export type NoteUncheckedUpdateManyWithoutChildInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   type?: Prisma.EnumNoteTypeFieldUpdateOperationsInput | $Enums.NoteType
   pinned?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  teacherId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -628,9 +811,11 @@ export type NoteSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   type?: boolean
   pinned?: boolean
   childId?: boolean
+  teacherId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   child?: boolean | Prisma.ChildDefaultArgs<ExtArgs>
+  teacherRef?: boolean | Prisma.Note$teacherRefArgs<ExtArgs>
 }, ExtArgs["result"]["note"]>
 
 export type NoteSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -643,9 +828,11 @@ export type NoteSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   type?: boolean
   pinned?: boolean
   childId?: boolean
+  teacherId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   child?: boolean | Prisma.ChildDefaultArgs<ExtArgs>
+  teacherRef?: boolean | Prisma.Note$teacherRefArgs<ExtArgs>
 }, ExtArgs["result"]["note"]>
 
 export type NoteSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -658,9 +845,11 @@ export type NoteSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   type?: boolean
   pinned?: boolean
   childId?: boolean
+  teacherId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   child?: boolean | Prisma.ChildDefaultArgs<ExtArgs>
+  teacherRef?: boolean | Prisma.Note$teacherRefArgs<ExtArgs>
 }, ExtArgs["result"]["note"]>
 
 export type NoteSelectScalar = {
@@ -673,25 +862,30 @@ export type NoteSelectScalar = {
   type?: boolean
   pinned?: boolean
   childId?: boolean
+  teacherId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type NoteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "content" | "author" | "role" | "date" | "type" | "pinned" | "childId" | "createdAt" | "updatedAt", ExtArgs["result"]["note"]>
+export type NoteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "content" | "author" | "role" | "date" | "type" | "pinned" | "childId" | "teacherId" | "createdAt" | "updatedAt", ExtArgs["result"]["note"]>
 export type NoteInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   child?: boolean | Prisma.ChildDefaultArgs<ExtArgs>
+  teacherRef?: boolean | Prisma.Note$teacherRefArgs<ExtArgs>
 }
 export type NoteIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   child?: boolean | Prisma.ChildDefaultArgs<ExtArgs>
+  teacherRef?: boolean | Prisma.Note$teacherRefArgs<ExtArgs>
 }
 export type NoteIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   child?: boolean | Prisma.ChildDefaultArgs<ExtArgs>
+  teacherRef?: boolean | Prisma.Note$teacherRefArgs<ExtArgs>
 }
 
 export type $NotePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Note"
   objects: {
     child: Prisma.$ChildPayload<ExtArgs>
+    teacherRef: Prisma.$TeacherPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -703,6 +897,7 @@ export type $NotePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     type: $Enums.NoteType
     pinned: boolean
     childId: string
+    teacherId: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["note"]>
@@ -1100,6 +1295,7 @@ readonly fields: NoteFieldRefs;
 export interface Prisma__NoteClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   child<T extends Prisma.ChildDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ChildDefaultArgs<ExtArgs>>): Prisma.Prisma__ChildClient<runtime.Types.Result.GetResult<Prisma.$ChildPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  teacherRef<T extends Prisma.Note$teacherRefArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Note$teacherRefArgs<ExtArgs>>): Prisma.Prisma__TeacherClient<runtime.Types.Result.GetResult<Prisma.$TeacherPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1138,6 +1334,7 @@ export interface NoteFieldRefs {
   readonly type: Prisma.FieldRef<"Note", 'NoteType'>
   readonly pinned: Prisma.FieldRef<"Note", 'Boolean'>
   readonly childId: Prisma.FieldRef<"Note", 'String'>
+  readonly teacherId: Prisma.FieldRef<"Note", 'String'>
   readonly createdAt: Prisma.FieldRef<"Note", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Note", 'DateTime'>
 }
@@ -1538,6 +1735,25 @@ export type NoteDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Notes to delete.
    */
   limit?: number
+}
+
+/**
+ * Note.teacherRef
+ */
+export type Note$teacherRefArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Teacher
+   */
+  select?: Prisma.TeacherSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Teacher
+   */
+  omit?: Prisma.TeacherOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeacherInclude<ExtArgs> | null
+  where?: Prisma.TeacherWhereInput
 }
 
 /**

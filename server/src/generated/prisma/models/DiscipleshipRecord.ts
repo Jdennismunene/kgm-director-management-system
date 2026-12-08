@@ -491,14 +491,6 @@ export type DiscipleshipRecordUncheckedUpdateManyWithoutChildNestedInput = {
   deleteMany?: Prisma.DiscipleshipRecordScalarWhereInput | Prisma.DiscipleshipRecordScalarWhereInput[]
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
 export type DiscipleshipRecordCreateWithoutChildInput = {
   id?: string
   type: string

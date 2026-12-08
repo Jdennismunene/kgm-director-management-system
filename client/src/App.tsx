@@ -45,6 +45,7 @@ import Welfare from "./pages/Contribution/Welfare";
 import Records from "./pages/Contribution/Records";
 import { WelfareProvider } from "./context/WelfareContext";
 import Phones from "./pages/Communication/Phones";
+import TeachingSchedules from "./pages/TeachingSchedules/TeachingSchedules";
 
 const App = () => {
   // =========================================
@@ -341,6 +342,10 @@ const App = () => {
                         path="/teachers/:id"
                         element={<TeacherRecords />}
                       />
+                      <Route
+                        path="/teaching-schedules"
+                        element={<TeachingSchedules />}
+                      />
                       // Class
                       <Route path="/class" element={<AllClasses />} />
                       <Route path="/class/add" element={<AddClass />} />
@@ -451,7 +456,8 @@ const App = () => {
                       />
                       <Route
                         path="/communication/phones"
-                        element={<Phones />}/>
+                        element={<Phones />}
+                      />
                       <Route
                         path="/announcements"
                         element={

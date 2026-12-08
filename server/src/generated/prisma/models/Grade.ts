@@ -28,6 +28,7 @@ export type GradeMinAggregateOutputType = {
   id: string | null
   name: string | null
   description: string | null
+  ageRange: string | null
   status: $Enums.Status | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -37,6 +38,7 @@ export type GradeMaxAggregateOutputType = {
   id: string | null
   name: string | null
   description: string | null
+  ageRange: string | null
   status: $Enums.Status | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -46,6 +48,7 @@ export type GradeCountAggregateOutputType = {
   id: number
   name: number
   description: number
+  ageRange: number
   status: number
   createdAt: number
   updatedAt: number
@@ -57,6 +60,7 @@ export type GradeMinAggregateInputType = {
   id?: true
   name?: true
   description?: true
+  ageRange?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -66,6 +70,7 @@ export type GradeMaxAggregateInputType = {
   id?: true
   name?: true
   description?: true
+  ageRange?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -75,6 +80,7 @@ export type GradeCountAggregateInputType = {
   id?: true
   name?: true
   description?: true
+  ageRange?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -157,6 +163,7 @@ export type GradeGroupByOutputType = {
   id: string
   name: string
   description: string | null
+  ageRange: string | null
   status: $Enums.Status
   createdAt: Date
   updatedAt: Date
@@ -187,20 +194,26 @@ export type GradeWhereInput = {
   id?: Prisma.StringFilter<"Grade"> | string
   name?: Prisma.StringFilter<"Grade"> | string
   description?: Prisma.StringNullableFilter<"Grade"> | string | null
+  ageRange?: Prisma.StringNullableFilter<"Grade"> | string | null
   status?: Prisma.EnumStatusFilter<"Grade"> | $Enums.Status
   createdAt?: Prisma.DateTimeFilter<"Grade"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Grade"> | Date | string
   children?: Prisma.ChildListRelationFilter
+  teachers?: Prisma.TeacherListRelationFilter
+  schedules?: Prisma.TeachingScheduleListRelationFilter
 }
 
 export type GradeOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  ageRange?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   children?: Prisma.ChildOrderByRelationAggregateInput
+  teachers?: Prisma.TeacherOrderByRelationAggregateInput
+  schedules?: Prisma.TeachingScheduleOrderByRelationAggregateInput
 }
 
 export type GradeWhereUniqueInput = Prisma.AtLeast<{
@@ -210,16 +223,20 @@ export type GradeWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.GradeWhereInput[]
   NOT?: Prisma.GradeWhereInput | Prisma.GradeWhereInput[]
   description?: Prisma.StringNullableFilter<"Grade"> | string | null
+  ageRange?: Prisma.StringNullableFilter<"Grade"> | string | null
   status?: Prisma.EnumStatusFilter<"Grade"> | $Enums.Status
   createdAt?: Prisma.DateTimeFilter<"Grade"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Grade"> | Date | string
   children?: Prisma.ChildListRelationFilter
+  teachers?: Prisma.TeacherListRelationFilter
+  schedules?: Prisma.TeachingScheduleListRelationFilter
 }, "id" | "name">
 
 export type GradeOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  ageRange?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -235,6 +252,7 @@ export type GradeScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Grade"> | string
   name?: Prisma.StringWithAggregatesFilter<"Grade"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Grade"> | string | null
+  ageRange?: Prisma.StringNullableWithAggregatesFilter<"Grade"> | string | null
   status?: Prisma.EnumStatusWithAggregatesFilter<"Grade"> | $Enums.Status
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Grade"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Grade"> | Date | string
@@ -244,46 +262,59 @@ export type GradeCreateInput = {
   id?: string
   name: string
   description?: string | null
+  ageRange?: string | null
   status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
   children?: Prisma.ChildCreateNestedManyWithoutGradeInput
+  teachers?: Prisma.TeacherCreateNestedManyWithoutGradesInput
+  schedules?: Prisma.TeachingScheduleCreateNestedManyWithoutGradeInput
 }
 
 export type GradeUncheckedCreateInput = {
   id?: string
   name: string
   description?: string | null
+  ageRange?: string | null
   status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
   children?: Prisma.ChildUncheckedCreateNestedManyWithoutGradeInput
+  teachers?: Prisma.TeacherUncheckedCreateNestedManyWithoutGradesInput
+  schedules?: Prisma.TeachingScheduleUncheckedCreateNestedManyWithoutGradeInput
 }
 
 export type GradeUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ageRange?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.ChildUpdateManyWithoutGradeNestedInput
+  teachers?: Prisma.TeacherUpdateManyWithoutGradesNestedInput
+  schedules?: Prisma.TeachingScheduleUpdateManyWithoutGradeNestedInput
 }
 
 export type GradeUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ageRange?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   children?: Prisma.ChildUncheckedUpdateManyWithoutGradeNestedInput
+  teachers?: Prisma.TeacherUncheckedUpdateManyWithoutGradesNestedInput
+  schedules?: Prisma.TeachingScheduleUncheckedUpdateManyWithoutGradeNestedInput
 }
 
 export type GradeCreateManyInput = {
   id?: string
   name: string
   description?: string | null
+  ageRange?: string | null
   status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -293,6 +324,7 @@ export type GradeUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ageRange?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -302,6 +334,7 @@ export type GradeUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ageRange?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -311,6 +344,7 @@ export type GradeCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  ageRange?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -320,6 +354,7 @@ export type GradeMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  ageRange?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -329,9 +364,20 @@ export type GradeMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  ageRange?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type GradeListRelationFilter = {
+  every?: Prisma.GradeWhereInput
+  some?: Prisma.GradeWhereInput
+  none?: Prisma.GradeWhereInput
+}
+
+export type GradeOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type GradeScalarRelationFilter = {
@@ -345,6 +391,58 @@ export type NullableStringFieldUpdateOperationsInput = {
 
 export type EnumStatusFieldUpdateOperationsInput = {
   set?: $Enums.Status
+}
+
+export type GradeCreateNestedManyWithoutTeachersInput = {
+  create?: Prisma.XOR<Prisma.GradeCreateWithoutTeachersInput, Prisma.GradeUncheckedCreateWithoutTeachersInput> | Prisma.GradeCreateWithoutTeachersInput[] | Prisma.GradeUncheckedCreateWithoutTeachersInput[]
+  connectOrCreate?: Prisma.GradeCreateOrConnectWithoutTeachersInput | Prisma.GradeCreateOrConnectWithoutTeachersInput[]
+  connect?: Prisma.GradeWhereUniqueInput | Prisma.GradeWhereUniqueInput[]
+}
+
+export type GradeUncheckedCreateNestedManyWithoutTeachersInput = {
+  create?: Prisma.XOR<Prisma.GradeCreateWithoutTeachersInput, Prisma.GradeUncheckedCreateWithoutTeachersInput> | Prisma.GradeCreateWithoutTeachersInput[] | Prisma.GradeUncheckedCreateWithoutTeachersInput[]
+  connectOrCreate?: Prisma.GradeCreateOrConnectWithoutTeachersInput | Prisma.GradeCreateOrConnectWithoutTeachersInput[]
+  connect?: Prisma.GradeWhereUniqueInput | Prisma.GradeWhereUniqueInput[]
+}
+
+export type GradeUpdateManyWithoutTeachersNestedInput = {
+  create?: Prisma.XOR<Prisma.GradeCreateWithoutTeachersInput, Prisma.GradeUncheckedCreateWithoutTeachersInput> | Prisma.GradeCreateWithoutTeachersInput[] | Prisma.GradeUncheckedCreateWithoutTeachersInput[]
+  connectOrCreate?: Prisma.GradeCreateOrConnectWithoutTeachersInput | Prisma.GradeCreateOrConnectWithoutTeachersInput[]
+  upsert?: Prisma.GradeUpsertWithWhereUniqueWithoutTeachersInput | Prisma.GradeUpsertWithWhereUniqueWithoutTeachersInput[]
+  set?: Prisma.GradeWhereUniqueInput | Prisma.GradeWhereUniqueInput[]
+  disconnect?: Prisma.GradeWhereUniqueInput | Prisma.GradeWhereUniqueInput[]
+  delete?: Prisma.GradeWhereUniqueInput | Prisma.GradeWhereUniqueInput[]
+  connect?: Prisma.GradeWhereUniqueInput | Prisma.GradeWhereUniqueInput[]
+  update?: Prisma.GradeUpdateWithWhereUniqueWithoutTeachersInput | Prisma.GradeUpdateWithWhereUniqueWithoutTeachersInput[]
+  updateMany?: Prisma.GradeUpdateManyWithWhereWithoutTeachersInput | Prisma.GradeUpdateManyWithWhereWithoutTeachersInput[]
+  deleteMany?: Prisma.GradeScalarWhereInput | Prisma.GradeScalarWhereInput[]
+}
+
+export type GradeUncheckedUpdateManyWithoutTeachersNestedInput = {
+  create?: Prisma.XOR<Prisma.GradeCreateWithoutTeachersInput, Prisma.GradeUncheckedCreateWithoutTeachersInput> | Prisma.GradeCreateWithoutTeachersInput[] | Prisma.GradeUncheckedCreateWithoutTeachersInput[]
+  connectOrCreate?: Prisma.GradeCreateOrConnectWithoutTeachersInput | Prisma.GradeCreateOrConnectWithoutTeachersInput[]
+  upsert?: Prisma.GradeUpsertWithWhereUniqueWithoutTeachersInput | Prisma.GradeUpsertWithWhereUniqueWithoutTeachersInput[]
+  set?: Prisma.GradeWhereUniqueInput | Prisma.GradeWhereUniqueInput[]
+  disconnect?: Prisma.GradeWhereUniqueInput | Prisma.GradeWhereUniqueInput[]
+  delete?: Prisma.GradeWhereUniqueInput | Prisma.GradeWhereUniqueInput[]
+  connect?: Prisma.GradeWhereUniqueInput | Prisma.GradeWhereUniqueInput[]
+  update?: Prisma.GradeUpdateWithWhereUniqueWithoutTeachersInput | Prisma.GradeUpdateWithWhereUniqueWithoutTeachersInput[]
+  updateMany?: Prisma.GradeUpdateManyWithWhereWithoutTeachersInput | Prisma.GradeUpdateManyWithWhereWithoutTeachersInput[]
+  deleteMany?: Prisma.GradeScalarWhereInput | Prisma.GradeScalarWhereInput[]
+}
+
+export type GradeCreateNestedOneWithoutSchedulesInput = {
+  create?: Prisma.XOR<Prisma.GradeCreateWithoutSchedulesInput, Prisma.GradeUncheckedCreateWithoutSchedulesInput>
+  connectOrCreate?: Prisma.GradeCreateOrConnectWithoutSchedulesInput
+  connect?: Prisma.GradeWhereUniqueInput
+}
+
+export type GradeUpdateOneRequiredWithoutSchedulesNestedInput = {
+  create?: Prisma.XOR<Prisma.GradeCreateWithoutSchedulesInput, Prisma.GradeUncheckedCreateWithoutSchedulesInput>
+  connectOrCreate?: Prisma.GradeCreateOrConnectWithoutSchedulesInput
+  upsert?: Prisma.GradeUpsertWithoutSchedulesInput
+  connect?: Prisma.GradeWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GradeUpdateToOneWithWhereWithoutSchedulesInput, Prisma.GradeUpdateWithoutSchedulesInput>, Prisma.GradeUncheckedUpdateWithoutSchedulesInput>
 }
 
 export type GradeCreateNestedOneWithoutChildrenInput = {
@@ -361,22 +459,150 @@ export type GradeUpdateOneRequiredWithoutChildrenNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.GradeUpdateToOneWithWhereWithoutChildrenInput, Prisma.GradeUpdateWithoutChildrenInput>, Prisma.GradeUncheckedUpdateWithoutChildrenInput>
 }
 
+export type GradeCreateWithoutTeachersInput = {
+  id?: string
+  name: string
+  description?: string | null
+  ageRange?: string | null
+  status?: $Enums.Status
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  children?: Prisma.ChildCreateNestedManyWithoutGradeInput
+  schedules?: Prisma.TeachingScheduleCreateNestedManyWithoutGradeInput
+}
+
+export type GradeUncheckedCreateWithoutTeachersInput = {
+  id?: string
+  name: string
+  description?: string | null
+  ageRange?: string | null
+  status?: $Enums.Status
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  children?: Prisma.ChildUncheckedCreateNestedManyWithoutGradeInput
+  schedules?: Prisma.TeachingScheduleUncheckedCreateNestedManyWithoutGradeInput
+}
+
+export type GradeCreateOrConnectWithoutTeachersInput = {
+  where: Prisma.GradeWhereUniqueInput
+  create: Prisma.XOR<Prisma.GradeCreateWithoutTeachersInput, Prisma.GradeUncheckedCreateWithoutTeachersInput>
+}
+
+export type GradeUpsertWithWhereUniqueWithoutTeachersInput = {
+  where: Prisma.GradeWhereUniqueInput
+  update: Prisma.XOR<Prisma.GradeUpdateWithoutTeachersInput, Prisma.GradeUncheckedUpdateWithoutTeachersInput>
+  create: Prisma.XOR<Prisma.GradeCreateWithoutTeachersInput, Prisma.GradeUncheckedCreateWithoutTeachersInput>
+}
+
+export type GradeUpdateWithWhereUniqueWithoutTeachersInput = {
+  where: Prisma.GradeWhereUniqueInput
+  data: Prisma.XOR<Prisma.GradeUpdateWithoutTeachersInput, Prisma.GradeUncheckedUpdateWithoutTeachersInput>
+}
+
+export type GradeUpdateManyWithWhereWithoutTeachersInput = {
+  where: Prisma.GradeScalarWhereInput
+  data: Prisma.XOR<Prisma.GradeUpdateManyMutationInput, Prisma.GradeUncheckedUpdateManyWithoutTeachersInput>
+}
+
+export type GradeScalarWhereInput = {
+  AND?: Prisma.GradeScalarWhereInput | Prisma.GradeScalarWhereInput[]
+  OR?: Prisma.GradeScalarWhereInput[]
+  NOT?: Prisma.GradeScalarWhereInput | Prisma.GradeScalarWhereInput[]
+  id?: Prisma.StringFilter<"Grade"> | string
+  name?: Prisma.StringFilter<"Grade"> | string
+  description?: Prisma.StringNullableFilter<"Grade"> | string | null
+  ageRange?: Prisma.StringNullableFilter<"Grade"> | string | null
+  status?: Prisma.EnumStatusFilter<"Grade"> | $Enums.Status
+  createdAt?: Prisma.DateTimeFilter<"Grade"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Grade"> | Date | string
+}
+
+export type GradeCreateWithoutSchedulesInput = {
+  id?: string
+  name: string
+  description?: string | null
+  ageRange?: string | null
+  status?: $Enums.Status
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  children?: Prisma.ChildCreateNestedManyWithoutGradeInput
+  teachers?: Prisma.TeacherCreateNestedManyWithoutGradesInput
+}
+
+export type GradeUncheckedCreateWithoutSchedulesInput = {
+  id?: string
+  name: string
+  description?: string | null
+  ageRange?: string | null
+  status?: $Enums.Status
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  children?: Prisma.ChildUncheckedCreateNestedManyWithoutGradeInput
+  teachers?: Prisma.TeacherUncheckedCreateNestedManyWithoutGradesInput
+}
+
+export type GradeCreateOrConnectWithoutSchedulesInput = {
+  where: Prisma.GradeWhereUniqueInput
+  create: Prisma.XOR<Prisma.GradeCreateWithoutSchedulesInput, Prisma.GradeUncheckedCreateWithoutSchedulesInput>
+}
+
+export type GradeUpsertWithoutSchedulesInput = {
+  update: Prisma.XOR<Prisma.GradeUpdateWithoutSchedulesInput, Prisma.GradeUncheckedUpdateWithoutSchedulesInput>
+  create: Prisma.XOR<Prisma.GradeCreateWithoutSchedulesInput, Prisma.GradeUncheckedCreateWithoutSchedulesInput>
+  where?: Prisma.GradeWhereInput
+}
+
+export type GradeUpdateToOneWithWhereWithoutSchedulesInput = {
+  where?: Prisma.GradeWhereInput
+  data: Prisma.XOR<Prisma.GradeUpdateWithoutSchedulesInput, Prisma.GradeUncheckedUpdateWithoutSchedulesInput>
+}
+
+export type GradeUpdateWithoutSchedulesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ageRange?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  children?: Prisma.ChildUpdateManyWithoutGradeNestedInput
+  teachers?: Prisma.TeacherUpdateManyWithoutGradesNestedInput
+}
+
+export type GradeUncheckedUpdateWithoutSchedulesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ageRange?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  children?: Prisma.ChildUncheckedUpdateManyWithoutGradeNestedInput
+  teachers?: Prisma.TeacherUncheckedUpdateManyWithoutGradesNestedInput
+}
+
 export type GradeCreateWithoutChildrenInput = {
   id?: string
   name: string
   description?: string | null
+  ageRange?: string | null
   status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
+  teachers?: Prisma.TeacherCreateNestedManyWithoutGradesInput
+  schedules?: Prisma.TeachingScheduleCreateNestedManyWithoutGradeInput
 }
 
 export type GradeUncheckedCreateWithoutChildrenInput = {
   id?: string
   name: string
   description?: string | null
+  ageRange?: string | null
   status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
+  teachers?: Prisma.TeacherUncheckedCreateNestedManyWithoutGradesInput
+  schedules?: Prisma.TeachingScheduleUncheckedCreateNestedManyWithoutGradeInput
 }
 
 export type GradeCreateOrConnectWithoutChildrenInput = {
@@ -399,15 +625,55 @@ export type GradeUpdateWithoutChildrenInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ageRange?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teachers?: Prisma.TeacherUpdateManyWithoutGradesNestedInput
+  schedules?: Prisma.TeachingScheduleUpdateManyWithoutGradeNestedInput
 }
 
 export type GradeUncheckedUpdateWithoutChildrenInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ageRange?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teachers?: Prisma.TeacherUncheckedUpdateManyWithoutGradesNestedInput
+  schedules?: Prisma.TeachingScheduleUncheckedUpdateManyWithoutGradeNestedInput
+}
+
+export type GradeUpdateWithoutTeachersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ageRange?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  children?: Prisma.ChildUpdateManyWithoutGradeNestedInput
+  schedules?: Prisma.TeachingScheduleUpdateManyWithoutGradeNestedInput
+}
+
+export type GradeUncheckedUpdateWithoutTeachersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ageRange?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  children?: Prisma.ChildUncheckedUpdateManyWithoutGradeNestedInput
+  schedules?: Prisma.TeachingScheduleUncheckedUpdateManyWithoutGradeNestedInput
+}
+
+export type GradeUncheckedUpdateManyWithoutTeachersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ageRange?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -420,10 +686,14 @@ export type GradeUncheckedUpdateWithoutChildrenInput = {
 
 export type GradeCountOutputType = {
   children: number
+  teachers: number
+  schedules: number
 }
 
 export type GradeCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   children?: boolean | GradeCountOutputTypeCountChildrenArgs
+  teachers?: boolean | GradeCountOutputTypeCountTeachersArgs
+  schedules?: boolean | GradeCountOutputTypeCountSchedulesArgs
 }
 
 /**
@@ -443,15 +713,32 @@ export type GradeCountOutputTypeCountChildrenArgs<ExtArgs extends runtime.Types.
   where?: Prisma.ChildWhereInput
 }
 
+/**
+ * GradeCountOutputType without action
+ */
+export type GradeCountOutputTypeCountTeachersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TeacherWhereInput
+}
+
+/**
+ * GradeCountOutputType without action
+ */
+export type GradeCountOutputTypeCountSchedulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TeachingScheduleWhereInput
+}
+
 
 export type GradeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
   description?: boolean
+  ageRange?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   children?: boolean | Prisma.Grade$childrenArgs<ExtArgs>
+  teachers?: boolean | Prisma.Grade$teachersArgs<ExtArgs>
+  schedules?: boolean | Prisma.Grade$schedulesArgs<ExtArgs>
   _count?: boolean | Prisma.GradeCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["grade"]>
 
@@ -459,6 +746,7 @@ export type GradeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   id?: boolean
   name?: boolean
   description?: boolean
+  ageRange?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -468,6 +756,7 @@ export type GradeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   id?: boolean
   name?: boolean
   description?: boolean
+  ageRange?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -477,14 +766,17 @@ export type GradeSelectScalar = {
   id?: boolean
   name?: boolean
   description?: boolean
+  ageRange?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type GradeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["grade"]>
+export type GradeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "ageRange" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["grade"]>
 export type GradeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   children?: boolean | Prisma.Grade$childrenArgs<ExtArgs>
+  teachers?: boolean | Prisma.Grade$teachersArgs<ExtArgs>
+  schedules?: boolean | Prisma.Grade$schedulesArgs<ExtArgs>
   _count?: boolean | Prisma.GradeCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type GradeIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -494,11 +786,14 @@ export type $GradePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   name: "Grade"
   objects: {
     children: Prisma.$ChildPayload<ExtArgs>[]
+    teachers: Prisma.$TeacherPayload<ExtArgs>[]
+    schedules: Prisma.$TeachingSchedulePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
     description: string | null
+    ageRange: string | null
     status: $Enums.Status
     createdAt: Date
     updatedAt: Date
@@ -897,6 +1192,8 @@ readonly fields: GradeFieldRefs;
 export interface Prisma__GradeClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   children<T extends Prisma.Grade$childrenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Grade$childrenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChildPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  teachers<T extends Prisma.Grade$teachersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Grade$teachersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeacherPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  schedules<T extends Prisma.Grade$schedulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Grade$schedulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeachingSchedulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -929,6 +1226,7 @@ export interface GradeFieldRefs {
   readonly id: Prisma.FieldRef<"Grade", 'String'>
   readonly name: Prisma.FieldRef<"Grade", 'String'>
   readonly description: Prisma.FieldRef<"Grade", 'String'>
+  readonly ageRange: Prisma.FieldRef<"Grade", 'String'>
   readonly status: Prisma.FieldRef<"Grade", 'Status'>
   readonly createdAt: Prisma.FieldRef<"Grade", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Grade", 'DateTime'>
@@ -1346,6 +1644,54 @@ export type Grade$childrenArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.ChildScalarFieldEnum | Prisma.ChildScalarFieldEnum[]
+}
+
+/**
+ * Grade.teachers
+ */
+export type Grade$teachersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Teacher
+   */
+  select?: Prisma.TeacherSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Teacher
+   */
+  omit?: Prisma.TeacherOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeacherInclude<ExtArgs> | null
+  where?: Prisma.TeacherWhereInput
+  orderBy?: Prisma.TeacherOrderByWithRelationInput | Prisma.TeacherOrderByWithRelationInput[]
+  cursor?: Prisma.TeacherWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TeacherScalarFieldEnum | Prisma.TeacherScalarFieldEnum[]
+}
+
+/**
+ * Grade.schedules
+ */
+export type Grade$schedulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TeachingSchedule
+   */
+  select?: Prisma.TeachingScheduleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TeachingSchedule
+   */
+  omit?: Prisma.TeachingScheduleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeachingScheduleInclude<ExtArgs> | null
+  where?: Prisma.TeachingScheduleWhereInput
+  orderBy?: Prisma.TeachingScheduleOrderByWithRelationInput | Prisma.TeachingScheduleOrderByWithRelationInput[]
+  cursor?: Prisma.TeachingScheduleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TeachingScheduleScalarFieldEnum | Prisma.TeachingScheduleScalarFieldEnum[]
 }
 
 /**

@@ -23,7 +23,83 @@ model Grade {
   status      Status   @default(ACTIVE)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
-  children    Child[]
+
+  children Child[]
+  teachers Teacher[]
+
+  schedules TeachingSchedule[]
+}
+
+model Teacher {
+  id         String   @id @default(cuid())
+  name       String
+  email      String   @unique
+  phone      String
+  status     Status   @default(ACTIVE)
+  joinedDate DateTime @default(now())
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  grades    Grade[]
+  lessons   Lesson[]
+  notes     Note[]
+  documents TeacherDocument[]
+
+  schedules     TeachingSchedule[]
+  notifications TeacherNotification[]
+
+  @@index([status])
+  @@index([joinedDate])
+}
+
+model TeachingSchedule {
+  id           String         @id @default(cuid())
+  subject      String
+  description  String?
+  date         DateTime
+  startTime    String
+  endTime      String
+  instructions String?
+  status       ScheduleStatus @default(SCHEDULED)
+
+  teacherId String
+  gradeId   String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  teacher Teacher @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  grade   Grade   @relation(fields: [gradeId], references: [id], onDelete: Cascade)
+
+  notifications TeacherNotification[]
+
+  @@index([teacherId])
+  @@index([gradeId])
+  @@index([date])
+  @@index([status])
+}
+
+model TeacherNotification {
+  id         String    @id @default(cuid())
+  title      String
+  message    String
+  isRead     Boolean   @default(false)
+  pushSent   Boolean   @default(false)
+  readAt     DateTime?
+  pushSentAt DateTime?
+
+  teacherId  String
+  scheduleId String?
+
+  createdAt DateTime @default(now())
+
+  teacher  Teacher           @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  schedule TeachingSchedule? @relation(fields: [scheduleId], references: [id], onDelete: SetNull)
+
+  @@index([teacherId])
+  @@index([scheduleId])
+  @@index([isRead])
+  @@index([createdAt])
 }
 
 model Parent {
@@ -83,18 +159,20 @@ model Attendance {
 }
 
 model Lesson {
-  id        String       @id @default(cuid())
-  title     String
-  category  String
-  date      DateTime
-  progress  Int
-  status    LessonStatus
-  score     Int?
-  teacher   String
-  childId   String
-  createdAt DateTime     @default(now())
-  updatedAt DateTime     @updatedAt
-  child     Child        @relation(fields: [childId], references: [id], onDelete: Cascade)
+  id         String       @id @default(cuid())
+  title      String
+  category   String
+  date       DateTime
+  progress   Int
+  status     LessonStatus
+  score      Int?
+  teacher    String
+  childId    String
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+  child      Child        @relation(fields: [childId], references: [id], onDelete: Cascade)
+  teacherId  String?
+  teacherRef Teacher?     @relation(fields: [teacherId], references: [id], onDelete: SetNull)
 
   @@index([childId])
   @@index([date])
@@ -158,14 +236,18 @@ model Note {
   type      NoteType @default(GENERAL)
   pinned    Boolean  @default(false)
   childId   String
+  teacherId String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  child     Child    @relation(fields: [childId], references: [id], onDelete: Cascade)
+
+  child      Child    @relation(fields: [childId], references: [id], onDelete: Cascade)
+  teacherRef Teacher? @relation(fields: [teacherId], references: [id], onDelete: SetNull)
 
   @@index([childId])
   @@index([date])
   @@index([pinned])
   @@index([type])
+  @@index([teacherId])
 }
 
 model Document {
@@ -185,6 +267,32 @@ model Document {
   child        Child            @relation(fields: [childId], references: [id], onDelete: Cascade)
 
   @@index([childId])
+  @@index([type])
+  @@index([category])
+  @@index([createdAt])
+}
+
+model TeacherDocument {
+  id       String           @id @default(cuid())
+  name     String
+  type     DocumentType
+  category DocumentCategory @default(OTHER)
+
+  fileName     String
+  originalName String
+  filePath     String
+  fileUrl      String
+  mimeType     String
+  size         Int
+
+  teacherId String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  teacher Teacher @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+
+  @@index([teacherId])
   @@index([type])
   @@index([category])
   @@index([createdAt])
@@ -263,4 +371,10 @@ enum HistoryType {
   DOCUMENT
   PROFILE
   DISCIPLESHIP
+}
+
+enum ScheduleStatus {
+  SCHEDULED
+  COMPLETED
+  CANCELLED
 }

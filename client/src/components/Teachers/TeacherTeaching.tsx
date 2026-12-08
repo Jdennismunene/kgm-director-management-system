@@ -2,12 +2,14 @@ import {
   BookOpen,
   CalendarDays,
   CheckCircle2,
+  Clock,
   Edit,
   GraduationCap,
   Users,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Teacher, UpdateTeacherData } from "../../services/teacherService";
+import api from "../../services/api";
 import { useTeachers } from "../../context/TeachersContext";
 import EditTeacherTeachingModal from "./EditTeacherTeachingModal";
 
@@ -15,10 +17,152 @@ interface TeacherTeachingProps {
   teacher: Teacher;
 }
 
+interface TeachingSchedule {
+  id: string;
+  subject: string;
+  description?: string | null;
+  date: string;
+  startTime: string;
+  endTime: string;
+  instructions?: string | null;
+  status: "SCHEDULED" | "COMPLETED" | "CANCELLED";
+  grade: {
+    id: string;
+    name: string;
+  };
+}
+
+type ScheduleResponse =
+  | TeachingSchedule[]
+  | {
+      schedules?: TeachingSchedule[];
+      data?: TeachingSchedule[] | { schedules?: TeachingSchedule[] };
+    };
+
+const getSchedulesFromResponse = (
+  response: ScheduleResponse,
+): TeachingSchedule[] => {
+  if (Array.isArray(response)) {
+    return response;
+  }
+
+  if (Array.isArray(response.schedules)) {
+    return response.schedules;
+  }
+
+  if (Array.isArray(response.data)) {
+    return response.data;
+  }
+
+  if (
+    response.data &&
+    !Array.isArray(response.data) &&
+    Array.isArray(response.data.schedules)
+  ) {
+    return response.data.schedules;
+  }
+
+  return [];
+};
+
+const formatDate = (date: string): string => {
+  const parsedDate = new Date(date);
+
+  if (Number.isNaN(parsedDate.getTime())) {
+    return date;
+  }
+
+  return parsedDate.toLocaleDateString("en-KE", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+};
+
+const formatTime = (time: string): string => {
+  const match = time.match(/^(\d{2}):(\d{2})$/);
+
+  if (!match) {
+    return time;
+  }
+
+  const hours = Number(match[1]);
+  const minutes = Number(match[2]);
+
+  const period = hours >= 12 ? "PM" : "AM";
+  const displayHours = hours % 12 || 12;
+
+  return `${displayHours}:${String(minutes).padStart(2, "0")} ${period}`;
+};
+
+const getStatusStyles = (status: TeachingSchedule["status"]) => {
+  switch (status) {
+    case "COMPLETED":
+      return "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400";
+
+    case "CANCELLED":
+      return "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400";
+
+    default:
+      return "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400";
+  }
+};
+
 const TeacherTeaching = ({ teacher }: TeacherTeachingProps) => {
   const { updateTeacher } = useTeachers();
 
   const [showEditModal, setShowEditModal] = useState(false);
+  const [schedules, setSchedules] = useState<TeachingSchedule[]>([]);
+  const [loadingSchedules, setLoadingSchedules] = useState(true);
+  const [scheduleError, setScheduleError] = useState("");
+
+  // =====================================================
+  // FETCH TEACHER'S ASSIGNED SCHEDULES
+  // =====================================================
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const fetchSchedules = async () => {
+      setLoadingSchedules(true);
+      setScheduleError("");
+
+      try {
+        const response = await api.get<ScheduleResponse>(
+          `/teachers/${teacher.id}/schedules`,
+        );
+
+        const fetchedSchedules = getSchedulesFromResponse(response.data);
+
+        if (isMounted) {
+          setSchedules(fetchedSchedules);
+        }
+      } catch (error) {
+        console.error("Failed to fetch teaching schedules:", error);
+
+        if (isMounted) {
+          setScheduleError(
+            "Unable to load teaching schedules. Please try again.",
+          );
+        }
+      } finally {
+        if (isMounted) {
+          setLoadingSchedules(false);
+        }
+      }
+    };
+
+    fetchSchedules();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [teacher.id]);
+
+  // =====================================================
+  // TEACHING SUMMARY
+  // =====================================================
 
   const teachingStats = [
     {
@@ -33,7 +177,7 @@ const TeacherTeaching = ({ teacher }: TeacherTeachingProps) => {
     },
     {
       label: "Students",
-      value: 42,
+      value: "—",
       icon: Users,
     },
     {
@@ -43,32 +187,33 @@ const TeacherTeaching = ({ teacher }: TeacherTeachingProps) => {
     },
   ];
 
-  const schedule = [
-    {
-      day: "Sunday",
-      time: "8:00 AM - 10:00 AM",
-      className: teacher.grades[0]?.name || "Not Assigned",
-      subject: "Bible Study",
-    },
-    {
-      day: "Sunday",
-      time: "10:30 AM - 12:00 PM",
-      className:
-        teacher.grades[1]?.name || teacher.grades[0]?.name || "Not Assigned",
-      subject: "Sunday School",
-    },
-    {
-      day: "Wednesday",
-      time: "4:00 PM - 5:30 PM",
-      className: teacher.grades[0]?.name || "Not Assigned",
-      subject: "Bible Lesson",
-    },
-  ];
+  // =====================================================
+  // UPDATE TEACHER
+  // =====================================================
 
   const handleUpdateTeacher = async (id: string, data: UpdateTeacherData) => {
     await updateTeacher(id, data);
     setShowEditModal(false);
   };
+
+  // =====================================================
+  // SORT SCHEDULES
+  // =====================================================
+
+  const sortedSchedules = [...schedules].sort((a, b) => {
+    const dateDifference =
+      new Date(a.date).getTime() - new Date(b.date).getTime();
+
+    if (dateDifference !== 0) {
+      return dateDifference;
+    }
+
+    return a.startTime.localeCompare(b.startTime);
+  });
+
+  // =====================================================
+  // RENDER
+  // =====================================================
 
   return (
     <div className="space-y-6">
@@ -102,6 +247,12 @@ const TeacherTeaching = ({ teacher }: TeacherTeachingProps) => {
               <p className="mt-1 text-xl font-bold text-gray-900 dark:text-white">
                 {stat.value}
               </p>
+
+              {stat.label === "Students" && (
+                <p className="mt-1 text-xs text-gray-400 dark:text-gray-500">
+                  Awaiting student records integration
+                </p>
+              )}
             </div>
           );
         })}
@@ -174,40 +325,154 @@ const TeacherTeaching = ({ teacher }: TeacherTeachingProps) => {
               </h2>
 
               <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                Current teaching responsibilities and schedule.
+                Teaching sessions assigned to this teacher by the Director.
               </p>
             </div>
           </div>
         </div>
 
-        <div className="divide-y divide-gray-100 dark:divide-gray-700">
-          {schedule.map((item, index) => (
-            <div
-              key={index}
-              className="flex flex-col gap-3 px-6 py-4 transition hover:bg-gray-50 sm:flex-row sm:items-center sm:justify-between dark:hover:bg-gray-700/30"
+        {/* Loading */}
+        {loadingSchedules && (
+          <div className="flex flex-col items-center justify-center px-6 py-12">
+            <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-[#365452] dark:border-gray-700 dark:border-t-[#8eb0ac]" />
+
+            <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">
+              Loading teaching schedules...
+            </p>
+          </div>
+        )}
+
+        {/* Error */}
+        {!loadingSchedules && scheduleError && (
+          <div className="px-6 py-10 text-center">
+            <CalendarDays size={30} className="mx-auto text-red-400" />
+
+            <p className="mt-3 text-sm font-medium text-red-600 dark:text-red-400">
+              {scheduleError}
+            </p>
+
+            <button
+              type="button"
+              onClick={() => {
+                setLoadingSchedules(true);
+                setScheduleError("");
+
+                api
+                  .get<ScheduleResponse>(`/teachers/${teacher.id}/schedules`)
+                  .then((response) => {
+                    setSchedules(getSchedulesFromResponse(response.data));
+                  })
+                  .catch((error) => {
+                    console.error(
+                      "Failed to reload teaching schedules:",
+                      error,
+                    );
+                    setScheduleError(
+                      "Unable to load teaching schedules. Please try again.",
+                    );
+                  })
+                  .finally(() => setLoadingSchedules(false));
+              }}
+              className="mt-4 rounded-lg bg-[#365452] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#2b4442] dark:bg-[#8eb0ac] dark:text-gray-900"
             >
-              <div>
-                <p className="text-sm font-semibold text-gray-900 dark:text-white">
-                  {item.day}
-                </p>
+              Try Again
+            </button>
+          </div>
+        )}
 
-                <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  {item.time}
-                </p>
+        {/* Empty State */}
+        {!loadingSchedules &&
+          !scheduleError &&
+          sortedSchedules.length === 0 && (
+            <div className="px-6 py-12 text-center">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-700">
+                <CalendarDays
+                  size={25}
+                  className="text-gray-400 dark:text-gray-300"
+                />
               </div>
 
-              <div className="sm:text-right">
-                <p className="text-sm font-medium text-gray-700 dark:text-gray-200">
-                  {item.className}
-                </p>
+              <h3 className="mt-4 text-sm font-semibold text-gray-900 dark:text-white">
+                No teaching schedules yet
+              </h3>
 
-                <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  {item.subject}
-                </p>
-              </div>
+              <p className="mx-auto mt-2 max-w-sm text-sm text-gray-500 dark:text-gray-400">
+                You currently have no assigned teaching sessions. Your schedule
+                will appear here once the Director assigns one.
+              </p>
             </div>
-          ))}
-        </div>
+          )}
+
+        {/* Schedule List */}
+        {!loadingSchedules && !scheduleError && sortedSchedules.length > 0 && (
+          <div className="divide-y divide-gray-100 dark:divide-gray-700">
+            {sortedSchedules.map((item) => (
+              <div
+                key={item.id}
+                className="flex flex-col gap-4 px-6 py-5 transition hover:bg-gray-50 sm:flex-row sm:items-center sm:justify-between dark:hover:bg-gray-700/30"
+              >
+                <div className="flex items-start gap-3">
+                  <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#365452]/10 dark:bg-[#8eb0ac]/10">
+                    <BookOpen
+                      size={19}
+                      className="text-[#365452] dark:text-[#8eb0ac]"
+                    />
+                  </div>
+
+                  <div>
+                    <p className="text-sm font-semibold text-gray-900 dark:text-white">
+                      {item.subject}
+                    </p>
+
+                    <p className="mt-1 text-sm text-gray-600 dark:text-gray-300">
+                      {item.grade?.name || "Grade not specified"}
+                    </p>
+
+                    <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-gray-500 dark:text-gray-400">
+                      <span className="flex items-center gap-1.5">
+                        <CalendarDays size={13} />
+                        {formatDate(item.date)}
+                      </span>
+
+                      <span className="flex items-center gap-1.5">
+                        <Clock size={13} />
+                        {formatTime(item.startTime)} –{" "}
+                        {formatTime(item.endTime)}
+                      </span>
+                    </div>
+
+                    {item.description && (
+                      <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                        {item.description}
+                      </p>
+                    )}
+
+                    {item.instructions && (
+                      <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                        <span className="font-semibold">Instructions:</span>{" "}
+                        {item.instructions}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex items-center sm:justify-end">
+                  <span
+                    className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${getStatusStyles(
+                      item.status,
+                    )}`}
+                  >
+                    {item.status === "SCHEDULED"
+                      ? "Scheduled"
+                      : item.status === "COMPLETED"
+                        ? "Completed"
+                        : "Cancelled"}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Edit Teaching Modal */}

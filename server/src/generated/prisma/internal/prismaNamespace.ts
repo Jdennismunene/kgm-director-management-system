@@ -399,6 +399,9 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   Branch: 'Branch',
   Grade: 'Grade',
+  Teacher: 'Teacher',
+  TeachingSchedule: 'TeachingSchedule',
+  TeacherNotification: 'TeacherNotification',
   Parent: 'Parent',
   Child: 'Child',
   Attendance: 'Attendance',
@@ -408,6 +411,7 @@ export const ModelName = {
   Payment: 'Payment',
   Note: 'Note',
   Document: 'Document',
+  TeacherDocument: 'TeacherDocument',
   History: 'History'
 } as const
 
@@ -424,7 +428,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "branch" | "grade" | "parent" | "child" | "attendance" | "lesson" | "discipleshipRecord" | "spiritualDevelopment" | "payment" | "note" | "document" | "history"
+    modelProps: "branch" | "grade" | "teacher" | "teachingSchedule" | "teacherNotification" | "parent" | "child" | "attendance" | "lesson" | "discipleshipRecord" | "spiritualDevelopment" | "payment" | "note" | "document" | "teacherDocument" | "history"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -573,6 +577,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.GradeCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.GradeCountAggregateOutputType> | number
+        }
+      }
+    }
+    Teacher: {
+      payload: Prisma.$TeacherPayload<ExtArgs>
+      fields: Prisma.TeacherFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TeacherFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TeacherFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherPayload>
+        }
+        findFirst: {
+          args: Prisma.TeacherFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TeacherFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherPayload>
+        }
+        findMany: {
+          args: Prisma.TeacherFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherPayload>[]
+        }
+        create: {
+          args: Prisma.TeacherCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherPayload>
+        }
+        createMany: {
+          args: Prisma.TeacherCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TeacherCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherPayload>[]
+        }
+        delete: {
+          args: Prisma.TeacherDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherPayload>
+        }
+        update: {
+          args: Prisma.TeacherUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherPayload>
+        }
+        deleteMany: {
+          args: Prisma.TeacherDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TeacherUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TeacherUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherPayload>[]
+        }
+        upsert: {
+          args: Prisma.TeacherUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherPayload>
+        }
+        aggregate: {
+          args: Prisma.TeacherAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTeacher>
+        }
+        groupBy: {
+          args: Prisma.TeacherGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TeacherGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TeacherCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TeacherCountAggregateOutputType> | number
+        }
+      }
+    }
+    TeachingSchedule: {
+      payload: Prisma.$TeachingSchedulePayload<ExtArgs>
+      fields: Prisma.TeachingScheduleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TeachingScheduleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeachingSchedulePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TeachingScheduleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeachingSchedulePayload>
+        }
+        findFirst: {
+          args: Prisma.TeachingScheduleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeachingSchedulePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TeachingScheduleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeachingSchedulePayload>
+        }
+        findMany: {
+          args: Prisma.TeachingScheduleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeachingSchedulePayload>[]
+        }
+        create: {
+          args: Prisma.TeachingScheduleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeachingSchedulePayload>
+        }
+        createMany: {
+          args: Prisma.TeachingScheduleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TeachingScheduleCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeachingSchedulePayload>[]
+        }
+        delete: {
+          args: Prisma.TeachingScheduleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeachingSchedulePayload>
+        }
+        update: {
+          args: Prisma.TeachingScheduleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeachingSchedulePayload>
+        }
+        deleteMany: {
+          args: Prisma.TeachingScheduleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TeachingScheduleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TeachingScheduleUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeachingSchedulePayload>[]
+        }
+        upsert: {
+          args: Prisma.TeachingScheduleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeachingSchedulePayload>
+        }
+        aggregate: {
+          args: Prisma.TeachingScheduleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTeachingSchedule>
+        }
+        groupBy: {
+          args: Prisma.TeachingScheduleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TeachingScheduleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TeachingScheduleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TeachingScheduleCountAggregateOutputType> | number
+        }
+      }
+    }
+    TeacherNotification: {
+      payload: Prisma.$TeacherNotificationPayload<ExtArgs>
+      fields: Prisma.TeacherNotificationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TeacherNotificationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherNotificationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TeacherNotificationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherNotificationPayload>
+        }
+        findFirst: {
+          args: Prisma.TeacherNotificationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherNotificationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TeacherNotificationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherNotificationPayload>
+        }
+        findMany: {
+          args: Prisma.TeacherNotificationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherNotificationPayload>[]
+        }
+        create: {
+          args: Prisma.TeacherNotificationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherNotificationPayload>
+        }
+        createMany: {
+          args: Prisma.TeacherNotificationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TeacherNotificationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherNotificationPayload>[]
+        }
+        delete: {
+          args: Prisma.TeacherNotificationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherNotificationPayload>
+        }
+        update: {
+          args: Prisma.TeacherNotificationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherNotificationPayload>
+        }
+        deleteMany: {
+          args: Prisma.TeacherNotificationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TeacherNotificationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TeacherNotificationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherNotificationPayload>[]
+        }
+        upsert: {
+          args: Prisma.TeacherNotificationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherNotificationPayload>
+        }
+        aggregate: {
+          args: Prisma.TeacherNotificationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTeacherNotification>
+        }
+        groupBy: {
+          args: Prisma.TeacherNotificationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TeacherNotificationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TeacherNotificationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TeacherNotificationCountAggregateOutputType> | number
         }
       }
     }
@@ -1242,6 +1468,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    TeacherDocument: {
+      payload: Prisma.$TeacherDocumentPayload<ExtArgs>
+      fields: Prisma.TeacherDocumentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TeacherDocumentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherDocumentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TeacherDocumentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherDocumentPayload>
+        }
+        findFirst: {
+          args: Prisma.TeacherDocumentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherDocumentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TeacherDocumentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherDocumentPayload>
+        }
+        findMany: {
+          args: Prisma.TeacherDocumentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherDocumentPayload>[]
+        }
+        create: {
+          args: Prisma.TeacherDocumentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherDocumentPayload>
+        }
+        createMany: {
+          args: Prisma.TeacherDocumentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TeacherDocumentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherDocumentPayload>[]
+        }
+        delete: {
+          args: Prisma.TeacherDocumentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherDocumentPayload>
+        }
+        update: {
+          args: Prisma.TeacherDocumentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherDocumentPayload>
+        }
+        deleteMany: {
+          args: Prisma.TeacherDocumentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TeacherDocumentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TeacherDocumentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherDocumentPayload>[]
+        }
+        upsert: {
+          args: Prisma.TeacherDocumentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeacherDocumentPayload>
+        }
+        aggregate: {
+          args: Prisma.TeacherDocumentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTeacherDocument>
+        }
+        groupBy: {
+          args: Prisma.TeacherDocumentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TeacherDocumentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TeacherDocumentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TeacherDocumentCountAggregateOutputType> | number
+        }
+      }
+    }
     History: {
       payload: Prisma.$HistoryPayload<ExtArgs>
       fields: Prisma.HistoryFieldRefs
@@ -1369,12 +1669,61 @@ export const GradeScalarFieldEnum = {
   id: 'id',
   name: 'name',
   description: 'description',
+  ageRange: 'ageRange',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type GradeScalarFieldEnum = (typeof GradeScalarFieldEnum)[keyof typeof GradeScalarFieldEnum]
+
+
+export const TeacherScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  email: 'email',
+  phone: 'phone',
+  status: 'status',
+  joinedDate: 'joinedDate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TeacherScalarFieldEnum = (typeof TeacherScalarFieldEnum)[keyof typeof TeacherScalarFieldEnum]
+
+
+export const TeachingScheduleScalarFieldEnum = {
+  id: 'id',
+  subject: 'subject',
+  description: 'description',
+  date: 'date',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  instructions: 'instructions',
+  status: 'status',
+  teacherId: 'teacherId',
+  gradeId: 'gradeId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TeachingScheduleScalarFieldEnum = (typeof TeachingScheduleScalarFieldEnum)[keyof typeof TeachingScheduleScalarFieldEnum]
+
+
+export const TeacherNotificationScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  message: 'message',
+  isRead: 'isRead',
+  pushSent: 'pushSent',
+  readAt: 'readAt',
+  pushSentAt: 'pushSentAt',
+  teacherId: 'teacherId',
+  scheduleId: 'scheduleId',
+  createdAt: 'createdAt'
+} as const
+
+export type TeacherNotificationScalarFieldEnum = (typeof TeacherNotificationScalarFieldEnum)[keyof typeof TeacherNotificationScalarFieldEnum]
 
 
 export const ParentScalarFieldEnum = {
@@ -1431,7 +1780,8 @@ export const LessonScalarFieldEnum = {
   teacher: 'teacher',
   childId: 'childId',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  teacherId: 'teacherId'
 } as const
 
 export type LessonScalarFieldEnum = (typeof LessonScalarFieldEnum)[keyof typeof LessonScalarFieldEnum]
@@ -1493,6 +1843,7 @@ export const NoteScalarFieldEnum = {
   type: 'type',
   pinned: 'pinned',
   childId: 'childId',
+  teacherId: 'teacherId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1517,6 +1868,25 @@ export const DocumentScalarFieldEnum = {
 } as const
 
 export type DocumentScalarFieldEnum = (typeof DocumentScalarFieldEnum)[keyof typeof DocumentScalarFieldEnum]
+
+
+export const TeacherDocumentScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  type: 'type',
+  category: 'category',
+  fileName: 'fileName',
+  originalName: 'originalName',
+  filePath: 'filePath',
+  fileUrl: 'fileUrl',
+  mimeType: 'mimeType',
+  size: 'size',
+  teacherId: 'teacherId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TeacherDocumentScalarFieldEnum = (typeof TeacherDocumentScalarFieldEnum)[keyof typeof TeacherDocumentScalarFieldEnum]
 
 
 export const HistoryScalarFieldEnum = {
@@ -1606,6 +1976,27 @@ export type ListEnumStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Prism
 
 
 /**
+ * Reference to a field of type 'ScheduleStatus'
+ */
+export type EnumScheduleStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ScheduleStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ScheduleStatus[]'
+ */
+export type ListEnumScheduleStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ScheduleStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
  * Reference to a field of type 'Int'
  */
 export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -1644,13 +2035,6 @@ export type EnumLessonStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pri
  * Reference to a field of type 'LessonStatus[]'
  */
 export type ListEnumLessonStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LessonStatus[]'>
-    
-
-
-/**
- * Reference to a field of type 'Boolean'
- */
-export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -1904,6 +2288,9 @@ export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaC
 export type GlobalOmitConfig = {
   branch?: Prisma.BranchOmit
   grade?: Prisma.GradeOmit
+  teacher?: Prisma.TeacherOmit
+  teachingSchedule?: Prisma.TeachingScheduleOmit
+  teacherNotification?: Prisma.TeacherNotificationOmit
   parent?: Prisma.ParentOmit
   child?: Prisma.ChildOmit
   attendance?: Prisma.AttendanceOmit
@@ -1913,6 +2300,7 @@ export type GlobalOmitConfig = {
   payment?: Prisma.PaymentOmit
   note?: Prisma.NoteOmit
   document?: Prisma.DocumentOmit
+  teacherDocument?: Prisma.TeacherDocumentOmit
   history?: Prisma.HistoryOmit
 }
 

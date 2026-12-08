@@ -53,6 +53,9 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Branch: 'Branch',
   Grade: 'Grade',
+  Teacher: 'Teacher',
+  TeachingSchedule: 'TeachingSchedule',
+  TeacherNotification: 'TeacherNotification',
   Parent: 'Parent',
   Child: 'Child',
   Attendance: 'Attendance',
@@ -62,6 +65,7 @@ export const ModelName = {
   Payment: 'Payment',
   Note: 'Note',
   Document: 'Document',
+  TeacherDocument: 'TeacherDocument',
   History: 'History'
 } as const
 
@@ -95,12 +99,61 @@ export const GradeScalarFieldEnum = {
   id: 'id',
   name: 'name',
   description: 'description',
+  ageRange: 'ageRange',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type GradeScalarFieldEnum = (typeof GradeScalarFieldEnum)[keyof typeof GradeScalarFieldEnum]
+
+
+export const TeacherScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  email: 'email',
+  phone: 'phone',
+  status: 'status',
+  joinedDate: 'joinedDate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TeacherScalarFieldEnum = (typeof TeacherScalarFieldEnum)[keyof typeof TeacherScalarFieldEnum]
+
+
+export const TeachingScheduleScalarFieldEnum = {
+  id: 'id',
+  subject: 'subject',
+  description: 'description',
+  date: 'date',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  instructions: 'instructions',
+  status: 'status',
+  teacherId: 'teacherId',
+  gradeId: 'gradeId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TeachingScheduleScalarFieldEnum = (typeof TeachingScheduleScalarFieldEnum)[keyof typeof TeachingScheduleScalarFieldEnum]
+
+
+export const TeacherNotificationScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  message: 'message',
+  isRead: 'isRead',
+  pushSent: 'pushSent',
+  readAt: 'readAt',
+  pushSentAt: 'pushSentAt',
+  teacherId: 'teacherId',
+  scheduleId: 'scheduleId',
+  createdAt: 'createdAt'
+} as const
+
+export type TeacherNotificationScalarFieldEnum = (typeof TeacherNotificationScalarFieldEnum)[keyof typeof TeacherNotificationScalarFieldEnum]
 
 
 export const ParentScalarFieldEnum = {
@@ -157,7 +210,8 @@ export const LessonScalarFieldEnum = {
   teacher: 'teacher',
   childId: 'childId',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  teacherId: 'teacherId'
 } as const
 
 export type LessonScalarFieldEnum = (typeof LessonScalarFieldEnum)[keyof typeof LessonScalarFieldEnum]
@@ -219,6 +273,7 @@ export const NoteScalarFieldEnum = {
   type: 'type',
   pinned: 'pinned',
   childId: 'childId',
+  teacherId: 'teacherId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -243,6 +298,25 @@ export const DocumentScalarFieldEnum = {
 } as const
 
 export type DocumentScalarFieldEnum = (typeof DocumentScalarFieldEnum)[keyof typeof DocumentScalarFieldEnum]
+
+
+export const TeacherDocumentScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  type: 'type',
+  category: 'category',
+  fileName: 'fileName',
+  originalName: 'originalName',
+  filePath: 'filePath',
+  fileUrl: 'fileUrl',
+  mimeType: 'mimeType',
+  size: 'size',
+  teacherId: 'teacherId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TeacherDocumentScalarFieldEnum = (typeof TeacherDocumentScalarFieldEnum)[keyof typeof TeacherDocumentScalarFieldEnum]
 
 
 export const HistoryScalarFieldEnum = {

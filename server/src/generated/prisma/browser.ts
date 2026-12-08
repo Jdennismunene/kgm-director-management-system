@@ -28,6 +28,21 @@ export type Branch = Prisma.BranchModel
  */
 export type Grade = Prisma.GradeModel
 /**
+ * Model Teacher
+ * 
+ */
+export type Teacher = Prisma.TeacherModel
+/**
+ * Model TeachingSchedule
+ * 
+ */
+export type TeachingSchedule = Prisma.TeachingScheduleModel
+/**
+ * Model TeacherNotification
+ * 
+ */
+export type TeacherNotification = Prisma.TeacherNotificationModel
+/**
  * Model Parent
  * 
  */
@@ -72,6 +87,11 @@ export type Note = Prisma.NoteModel
  * 
  */
 export type Document = Prisma.DocumentModel
+/**
+ * Model TeacherDocument
+ * 
+ */
+export type TeacherDocument = Prisma.TeacherDocumentModel
 /**
  * Model History
  * 

@@ -8,40 +8,52 @@ import {
   deleteDocument,
 } from "../controllers/documentController.js";
 
+import {
+  getTeacherDocuments,
+  getTeacherDocumentById,
+  downloadTeacherDocument,
+  uploadTeacherDocument,
+  deleteTeacherDocument,
+} from "../controllers/teacherDocumentController.js";
+
 import uploadDocument from "../middlewares/uploadDocument.js";
 
 const router = Router();
 
-// Get all documents for a child
-router.get(
-  "/children/:childId/documents",
-  getDocuments,
-);
+// =====================================================
+// CHILD DOCUMENT ROUTES
+// =====================================================
 
-// Get one document
-router.get(
-  "/documents/:id",
-  getDocumentById,
-);
+router.get("/children/:childId/documents", getDocuments);
+router.get("/documents/:id", getDocumentById);
 
-// Upload document
 router.post(
   "/children/:childId/documents",
   uploadDocument.single("file"),
   createDocument,
 );
 
-// Update document / optionally replace file
-router.put(
-  "/documents/:id",
+router.put("/documents/:id", uploadDocument.single("file"), updateDocument);
+
+router.delete("/documents/:id", deleteDocument);
+
+// =====================================================
+// TEACHER DOCUMENT ROUTES
+// =====================================================
+
+router.get("/teachers/:teacherId/documents", getTeacherDocuments);
+
+router.get("/teacher-documents/:id", getTeacherDocumentById);
+
+// Download must be registered as a separate route.
+router.get("/teacher-documents/:id/download", downloadTeacherDocument);
+
+router.post(
+  "/teachers/:teacherId/documents",
   uploadDocument.single("file"),
-  updateDocument,
+  uploadTeacherDocument,
 );
 
-// Delete document
-router.delete(
-  "/documents/:id",
-  deleteDocument,
-);
+router.delete("/teacher-documents/:id", deleteTeacherDocument);
 
 export default router;

@@ -16,6 +16,7 @@ import noteRoutes from "./routes/noteRoute.js";
 import documentRoutes from "./routes/documentRoute.js";
 import historyRoutes from "./routes/historyRoute.js";
 import teacherRoutes from "./routes/teacherRoutes.js";
+import teachingScheduleRoutes from "./routes/teachingScheduleRoutes.js";
 
 const app = express();
 
@@ -84,6 +85,7 @@ app.use("/api", noteRoutes);
 app.use("/api", documentRoutes);
 app.use("/api", historyRoutes);
 app.use("/api/teachers", teacherRoutes);
+app.use("/api/teaching-schedules", teachingScheduleRoutes);
 
 // =====================================================
 // SERVER

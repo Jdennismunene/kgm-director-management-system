@@ -321,7 +321,7 @@ const AddTeacher = () => {
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as Teacher["status"])}
-                className="w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm text-gray-700 outline-none transition focus:border-[#365452] focus:ring-1 focus:ring-[#365452] dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
+                className="w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm text-gray-700 outline-none transition focus:border-[#365452] focus:ring-1 focus:ring-[#365452] dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 cursor-pointer"
               >
                 {" "}
                 <option value="ACTIVE">Active</option>{" "}
